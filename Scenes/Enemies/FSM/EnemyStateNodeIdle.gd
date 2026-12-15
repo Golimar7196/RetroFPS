@@ -4,7 +4,7 @@ extends EnemyStateNode
 @export var to_walk: NodePath
 
 func enter_state() -> void:
-    _enemy.tree_sm.travel("Idle")
+    _enemy.animation_visual.play(&"Idle")
     #print("Entered State Node", name)
 
 func update_state(_delta: float) -> void:

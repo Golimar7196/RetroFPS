@@ -19,7 +19,7 @@ func late_setup() -> void:
 
 func connect_signals() -> void:
 	enemy.enemy_hit.connect(on_enemy_hit)
-	enemy.animation_tree.animation_finished.connect(animation_finished)
+	enemy.animation_visual.animation_finished.connect(animation_finished)
 	enemy.enemy_died.connect(on_enemy_died)
 
 func register_child_states() -> void:

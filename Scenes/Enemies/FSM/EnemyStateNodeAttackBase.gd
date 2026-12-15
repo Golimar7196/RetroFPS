@@ -10,7 +10,7 @@ func enter_state() -> void:
 	_elapsed_time = 0.0
 	_did_action = false
 	_enemy.turn_to_player()
-	_enemy.tree_sm.travel("Attack")
+	# The subclass plays its attack animation; the visual handles entering "Attack".
 	_enter_attack_animation()
 	#print("entered:", name)
 

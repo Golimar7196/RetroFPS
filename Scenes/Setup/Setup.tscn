@@ -252,9 +252,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90000004, 7)
 [node name="MediumHealthPickupSprite2" parent="Pickups/HealthPickups" unique_id=1752503953 instance=ExtResource("7_pvthi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.90000004, 7)
 
-[node name="Sprite3D" parent="Pickups/HealthPickups/MediumHealthPickupSprite2" index="1" unique_id=1276781380]
-shaded = false
-
 [node name="WeaponPickups" type="Node3D" parent="Pickups" unique_id=1449610604]
 
 [node name="WeaponBoxPistol" parent="Pickups/WeaponPickups" unique_id=979012185 instance=ExtResource("9_eomkp")]
@@ -306,6 +303,6 @@ top_y = 4.15
 bottom_y = 0.15
 
 [node name="Mutant" parent="." unique_id=801783387 instance=ExtResource("14_8y3jd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, -7)
 
 [editable path="Pickups/HealthPickups/MediumHealthPickupSprite2"]

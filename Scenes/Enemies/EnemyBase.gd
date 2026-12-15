@@ -4,11 +4,6 @@ extends CharacterBody3D
 signal enemy_died
 signal enemy_hit(accumulated_damage: int)
 
-const WALKING_SPEED_SCALE_PARAM: String = "parameters/Walking/Speed/scale"
-const HURT_SPEED_SCALE_PARAM: String = "parameters/Hurt/Speed/scale"
-const MELEE_SPEED_SCALE_PARAM: String = "parameters/Attack/Melee/Speed/scale"
-const SHOOT_SPEED_SCALE_PARAM: String = "parameters/Attack/Shoot/Speed/scale"
-const THROW_SPEED_SCALE_PARAM: String = "parameters/Attack/Throw/Speed/scale"
 # FALL_SOUND should really be an export variable on the EnemyStateNodeDeath?
 const FALL_SOUND = preload("uid://bt2bl3eoadrna")
 
@@ -40,10 +35,9 @@ const FALL_SOUND = preload("uid://bt2bl3eoadrna")
 @export_group("Misc")
 @export var visuals: Node3D
 @export var melee_area: Area3D
+## Plays the enemy's animations for the states (see EnemyVisual).
+@export var animation_visual: EnemyVisual
 
-@onready var animation_tree: AnimationTree = $AnimationTree
-@onready var tree_sm: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
-@onready var tree_sm_attack: AnimationNodeStateMachinePlayback = animation_tree["parameters/Attack/playback"]
 @onready var nav_agent: NavigationAgent3D = $NavAgent
 @onready var player_detect: RayCast3D = $PlayerDetect
 @onready var hit_box: HitBox = $HitBox
@@ -61,14 +55,16 @@ var accumulated_damage: int = 0:
 	get: return accumulated_damage
 
 func _ready() -> void:		
-	#tree_sm.travel("Walking")
 	nav_agent.path_height_offset = path_offset
 	GameUtils.randomize_timer(grunt_timer, 3.0)
-	animation_tree[WALKING_SPEED_SCALE_PARAM] = walk_speed_scale
-	animation_tree[THROW_SPEED_SCALE_PARAM] = throw_speed_scale
-	animation_tree[MELEE_SPEED_SCALE_PARAM] = melee_speed_scale
-	animation_tree[SHOOT_SPEED_SCALE_PARAM] = shoot_speed_scale
-	animation_tree[HURT_SPEED_SCALE_PARAM] = hurt_speed_scale
+	if not animation_visual:
+		push_error("%s: animation_visual is not assigned" % get_path())
+		return
+	animation_visual.set_speed_scale(&"Walking", walk_speed_scale)
+	animation_visual.set_speed_scale(&"Throw", throw_speed_scale)
+	animation_visual.set_speed_scale(&"Melee", melee_speed_scale)
+	animation_visual.set_speed_scale(&"Shoot", shoot_speed_scale)
+	animation_visual.set_speed_scale(&"Hurt", hurt_speed_scale)
 
 func can_melee() -> bool:
 	return player_detected() and player_ref.player_less_than_distance(global_position, melee_distance)
@@ -101,8 +97,7 @@ func _physics_process(delta: float) -> void:
 
 	var s = "player_detected:%s\n" % player_detected()
 	s += "health:%d\n" % hit_box.get_health()
-	s += "tree_sm:%s\n" % tree_sm.get_current_node()
-	s += "tree_sm_att:%s\n" % tree_sm_attack.get_current_node()
+	s += "anim:%s\n" % animation_visual.current_animation
 	label.text = s
 
 

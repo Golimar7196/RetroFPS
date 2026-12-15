@@ -74,7 +74,8 @@ EnemyBase.tscn (CharacterBody3D, EnemyBase.gd)
 │   ├── EnemyStateNodeHurt
 │   ├── EnemyStateNodeDeath
 │   └── EnemyStateNodeShoot / Melee / Throw   (subclasses of EnemyStateNodeAttackBase)
-├── AnimationTree           ← states drive tree_sm / tree_sm_attack playback ("Idle", "Walking", "Attack", …)
+├── EnemyVisual (EnemyVisualAnimationTree)  ← the only node that controls the AnimationTree; states call it
+├── AnimationTree           ← unchanged; driven by EnemyVisual ("Idle", "Walking", "Attack" → Melee/Shoot/Throw, …)
 ├── NavAgent, PlayerDetect (RayCast3D), HitBox, PlayerRef, GruntTimer, SoundEffects, ThrowPoint, …
 ```
 
@@ -82,7 +83,19 @@ EnemyBase.tscn (CharacterBody3D, EnemyBase.gd)
   differ in exports (speed, damage, sounds, `fire_behaviour`) and in which attack states they include.
 - `NodeStateMachine` registers every child `EnemyStateNode` by node name, injects itself through `set_machine()`,
   and enters `initial_state_path` deferred. It forwards `enemy_hit`, `enemy_died` and
-  `AnimationTree.animation_finished` to the current state. Entering the death state locks the machine.
+  `animation_visual.animation_finished` to the current state. Entering the death state locks the machine.
+- **Visual adapter** (`Scenes/Enemies/Visual/`): `EnemyBase.animation_visual` is an `EnemyVisual`.
+  - States request animations by name, with `animation_visual.play(&"Walking")`, and never touch the AnimationTree.
+  - `EnemyBase._ready()` applies its `*_speed_scale` exports through `set_speed_scale()`.
+  - Contract (`EnemyVisual.gd`): `play(anim, restart_if_current = false)`, `set_speed_scale(anim, speed_scale)`,
+    `signal animation_finished(anim_name)` and `current_animation`.
+  - `EnemyVisualAnimationTree` is the 3D implementation, used by every current enemy through `EnemyBase.tscn`:
+    - `Melee`, `Shoot` and `Throw` travel to `"Attack"`, then to the attack inside it;
+    - `restart_if_current` calls `start()` instead of `travel()` when that attack is already current (Melee uses this
+      so back-to-back swings replay);
+    - every other name travels on the root state machine;
+    - unknown names and parameters cause a `push_warning`.
+  - A sprite implementation (roadmap V4) subclasses `EnemyVisual` the same way. States don't change.
 - **State API** (`EnemyStateNode`): `enter_state()`, `update_state(delta)`, `exit_state()`,
   `on_enemy_hit(accumulated_damage)` and `animation_finished(anim_name)`. A state has `_sm`, `_enemy` and
   `_elapsed_time`.
@@ -154,6 +167,14 @@ weapon-specific branches to `WeaponBase`.
   `is_instance_valid()` guards, and clear the pools when the container leaves the tree.
 - `ScenePool.add_new_scene()` doesn't type the instantiated node. A pooled scene whose root isn't a `Node3D` fails
   with an unclear runtime error when it's added to the typed `Array[Node3D]`. Both current pooled scenes are fine.
+- **The player health display misses the killing blow** (`Scenes/Player/Player.gd`, found while testing V3).
+  `HitBox.take_hit()` emits only `died` on a fatal hit, not `hit`. `Player._on_hit_box_died()` doesn't emit
+  `on_player_health_changed`, so `UiPlayerHealth` keeps showing the last health before death. It's most noticeable
+  with melee, because one swing usually finishes the player.
+  - Proposed fix: in `_on_hit_box_died()`, call
+    `SignalHub.emit_on_player_health_changed(maxi(hit_box.get_health(), 0))`. The `maxi` stops the display showing
+    a negative number.
+  - Rejected: limiting health to 0 inside `HitBox`, because that would also change enemies.
 - `HitBox.give_bonus()`: `min(_current_health, _current_health, max_health)` repeats an argument. It's harmless,
   but untidy.
 - Indentation is mixed: 14 scripts use spaces (`Scenes/Enemies/FSM/*`, `Weapons/Behaviours/*` and others), and the

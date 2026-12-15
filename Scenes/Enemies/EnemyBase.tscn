@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bt3xx2u0hk16n" path="res://Scenes/Enemies/FSM/NodeStateMachine.tscn" id="4_p7rdl"]
 [ext_resource type="PackedScene" uid="uid://dovwd8t0qw5o4" path="res://Scenes/Enemies/FSM/EnemyStateNodeHurt.tscn" id="5_ag4gv"]
 [ext_resource type="PackedScene" uid="uid://qfrcohhput8n" path="res://Scenes/Enemies/FSM/EnemyStateNodeDeath.tscn" id="6_8d2r2"]
+[ext_resource type="Script" uid="uid://c4f6x3w07hhv6" path="res://Scenes/Enemies/Visual/EnemyVisualAnimationTree.gd" id="7_visual"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhdg8"]
 radius = 0.3
@@ -180,10 +181,11 @@ states/Walking/position = Vector2(566, -11.9232025)
 transitions = ["Hurt", "Death", SubResource("AnimationNodeStateMachineTransition_ag4gv"), "Walking", "Attack", SubResource("AnimationNodeStateMachineTransition_8d2r2"), "Attack", "Walking", SubResource("AnimationNodeStateMachineTransition_gth0b"), "Attack", "Hurt", SubResource("AnimationNodeStateMachineTransition_rjkjj"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_5hnxe"), "Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_851uw"), "Idle", "Walking", SubResource("AnimationNodeStateMachineTransition_i2wth"), "Walking", "Idle", SubResource("AnimationNodeStateMachineTransition_orlko"), "Walking", "Hurt", SubResource("AnimationNodeStateMachineTransition_jx4os"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_fi3xw")]
 graph_offset = Vector2(-8, -124)
 
-[node name="EnemyBase" type="CharacterBody3D" unique_id=801783387 groups=["Enemy"]]
+[node name="EnemyBase" type="CharacterBody3D" unique_id=801783387 node_paths=PackedStringArray("animation_visual") groups=["Enemy"]]
 collision_layer = 32
 collision_mask = 3
 script = ExtResource("1_1jriu")
+animation_visual = NodePath("EnemyVisual")
 
 [node name="NodeStateMachine" parent="." unique_id=1846333380 node_paths=PackedStringArray("enemy") instance=ExtResource("4_p7rdl")]
 enemy = NodePath("..")
@@ -257,6 +259,10 @@ text = "adsdafda"
 horizontal_alignment = 2
 
 [node name="ThrowPoint" type="Marker3D" parent="." unique_id=728458361]
+
+[node name="EnemyVisual" type="Node3D" parent="." unique_id=889812817 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("7_visual")
+animation_tree = NodePath("../AnimationTree")
 
 [connection signal="died" from="HitBox" to="." method="_on_hit_box_died"]
 [connection signal="hit" from="HitBox" to="." method="_on_hit_box_hit"]

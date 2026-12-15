@@ -9,7 +9,7 @@ extends EnemyStateNode
 
 func enter_state() -> void:
 	#print("enter_state():", name)
-	_enemy.tree_sm.travel("Walking")
+	_enemy.animation_visual.play(&"Walking")
 	_enemy.play_grunt_sound()
 	_enemy.grunt_timer.start()
 	_enemy.set_target_to_player()
