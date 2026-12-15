@@ -82,7 +82,27 @@ looked too big in game. The standard stays at 1/32, and pickup art should be red
 - Art should use only fully opaque or fully transparent pixels. Partly transparent edges are cut at
   `alpha_scissor_threshold` (0.5).
 - `HealthTest.png` has 0 partly transparent pixels.
-- Blended transparency is reserved for effects. Its blend mode is decided in V2.
+- **Effects with hard pixels** (for example the V2 explosion, whose 14 frames have 0 partly transparent pixels) also
+  use `alpha_cut = Discard`. **Provisional (V2).**
+- **Effects with soft or glowing edges** need blended or additive transparency. That blend mode is still **Open**,
+  to be decided when the first soft-edged effect is made.
+
+## Animated sprites
+
+**Provisional (V2)**
+
+- Animated sprites use `AnimatedSprite3D` with a `SpriteFrames` resource.
+- When only one scene uses the frames, the `SpriteFrames` is embedded in that scene, as in
+  `RocketImpactSprite.tscn`. When several scenes share it, it's saved as its own `.tres` next to the main scene.
+- Frames can come from separate PNGs (`<Name>01.png`, `<Name>02.png`…) or from one horizontal strip. In the editor,
+  add strips with "Add frames from sprite sheet".
+- Set the frame rate and looping per animation in the SpriteFrames panel.
+  - One-shot animations (explosions, attacks, death) don't loop. Code listens for `animation_finished`.
+  - Idle and walk animations loop.
+- Pooled effects: `pool_activate()` calls `stop()` then `play()`, so a reused effect restarts from frame 0. The
+  effect hides itself on `animation_finished`.
+- The V2 explosion runs 14 frames at 20 fps (0.7 s, the same as the 3D `RocketImpact` particle lifetime). It's
+  128 × 128 px, which is 4 m at 1/32.
 
 ## Anchoring
 
@@ -121,7 +141,7 @@ looked too big in game. The standard stays at 1/32, and pickup art should be red
 |---|---|
 | Sprite images | `Assets/Sprites/<Category>/<Name>/`, where Category is `Enemies`, `Weapons`, `Pickups`, `Projectiles` or `Effects`. |
 | `SpriteFrames` resources (from V2) | Next to the scene that uses them, following the per-feature folder rule. |
-| V1 exception | The supplied test image stays at `trenchbroom/sprites/HealthTest.png`, where it was delivered. |
+| Exception for test art | The supplied test images (`HealthTest.png` and `Explosion01–14.png`) stay in `trenchbroom/sprites/`, where they were delivered. |
 
 **Naming**
 

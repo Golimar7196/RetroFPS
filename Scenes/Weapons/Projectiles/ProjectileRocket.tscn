@@ -134,7 +134,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_eeo8w")
 
 [node name="ProjectileRocket" unique_id=1825635772 instance=ExtResource("1_h4emv")]
-impact_pool_object = 2
+impact_pool_object = 3
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=1268462434]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.0927828e-09, -0.024999976)

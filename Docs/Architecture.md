@@ -41,7 +41,9 @@ signals (e.g. `HitBox.hit` and `HitBox.died`).
 
 ## ObjectPool and ScenePool: reusable effects
 
-- `GameUtils.PoolObjectNames` enumerates pooled scenes (`None`, `GrenadeExplosion`, `RocketImpact`).
+- `GameUtils.PoolObjectNames` enumerates pooled scenes (`None`, `GrenadeExplosion`, `RocketImpact`,
+  `RocketImpactSprite`). `RocketImpactSprite` (`Scenes/Vfx/RocketImpactSprite.tscn`, an `AnimatedSprite3D`) is the
+  sprite version of `RocketImpact`, kept alongside it while the 2.5D visuals are trialled (see `VisualStyle.md`).
 - `ObjectPool` (autoload) preloads each pooled scene and holds a `Dictionary[GameUtils.PoolObjectNames, ScenePool]`.
 - `PoolContainer` (a `Node3D` instanced in each level) calls `ObjectPool.init_pools(self)` one frame after `_ready`.
   The pooled instances become its children. It also plays SignalHub sounds.
@@ -57,6 +59,10 @@ signals (e.g. `HitBox.hit` and `HitBox.died`).
 
 **Adding a pooled effect:** implement the contract, add a value to `PoolObjectNames`, preload the scene in
 `ObjectPool.gd`, and register it in `init_pools()` with an initial size.
+
+Always add new values at the **end** of `PoolObjectNames`. Scenes store the export `impact_pool_object` as a number
+(for example `ProjectileRocket.tscn` stores `2`), so inserting or reordering values silently changes which effect
+those scenes request.
 
 ## Enemy state machine
 
@@ -154,3 +160,15 @@ weapon-specific branches to `WeaponBase`.
   rest use tabs.
 - Leftover debug code: `print()` calls in the enemy states and throwables, and a debug `Label` updated every physics
   frame in `EnemyBase`.
+- **Sprite effects are cut by nearby walls** (`Scenes/Vfx/RocketImpactSprite.gd`, found while testing V2). The
+  explosion sprite is centred on the impact point and, being hard-edged (`alpha_cut = Discard`), writes depth like
+  solid geometry. On walls and corners, the part of the 3.7 m sprite behind the surface is hidden.
+  - Proposed fix (on hold, pending a look at how the Build engine handles it): a "depth pull". While the effect is
+    active, move the sprite `depth_pull` metres (about 2 m) towards the camera each frame, and scale `pixel_size` by
+    the same ratio. Its screen position and size stay the same; only its depth changes.
+  - Trade-off: objects within ~2 m in front of the impact are drawn behind the explosion.
+  - Rejected: `no_depth_test`, because explosions would show through walls; a depth-bias shader, because it depends
+    on unverified material behaviour for animated sprites; and a plain offset, because the effect visibly grows and
+    moves.
+  - The same will apply to `GrenadeExplosion` and other sprite effects when they're converted (V7). The fix should
+    be reusable.

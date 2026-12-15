@@ -10,6 +10,7 @@ enum PoolObjectNames {
 	None,
 	GrenadeExplosion,
 	RocketImpact,
+	RocketImpactSprite,
 }
 
 

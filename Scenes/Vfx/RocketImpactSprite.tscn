@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://b3m2t44g8wt32"]
+
+[ext_resource type="Script" uid="uid://c3wwp8kp56qgm" path="res://Scenes/Vfx/RocketImpactSprite.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bmpkd3f2ts61f" path="res://trenchbroom/sprites/Explosion01.png" id="2_f01"]
+[ext_resource type="Texture2D" uid="uid://ivb3s62awmbl" path="res://trenchbroom/sprites/Explosion02.png" id="2_f02"]
+[ext_resource type="Texture2D" uid="uid://cwt73yd3wevf8" path="res://trenchbroom/sprites/Explosion03.png" id="2_f03"]
+[ext_resource type="Texture2D" uid="uid://cpqxcy7ksk03r" path="res://trenchbroom/sprites/Explosion04.png" id="2_f04"]
+[ext_resource type="Texture2D" uid="uid://dot67rnebm2sd" path="res://trenchbroom/sprites/Explosion05.png" id="2_f05"]
+[ext_resource type="Texture2D" uid="uid://r06f15ajs2cv" path="res://trenchbroom/sprites/Explosion06.png" id="2_f06"]
+[ext_resource type="Texture2D" uid="uid://bud14qmbgipva" path="res://trenchbroom/sprites/Explosion07.png" id="2_f07"]
+[ext_resource type="Texture2D" uid="uid://drd02oc06vfxi" path="res://trenchbroom/sprites/Explosion08.png" id="2_f08"]
+[ext_resource type="Texture2D" uid="uid://c1luavs8n1avu" path="res://trenchbroom/sprites/Explosion09.png" id="2_f09"]
+[ext_resource type="Texture2D" uid="uid://bg0464bivignv" path="res://trenchbroom/sprites/Explosion10.png" id="2_f10"]
+[ext_resource type="Texture2D" uid="uid://b4bn2u40aj663" path="res://trenchbroom/sprites/Explosion11.png" id="2_f11"]
+[ext_resource type="Texture2D" uid="uid://dyje8josjbts7" path="res://trenchbroom/sprites/Explosion12.png" id="2_f12"]
+[ext_resource type="Texture2D" uid="uid://k8l20cqdc7vj" path="res://trenchbroom/sprites/Explosion13.png" id="2_f13"]
+[ext_resource type="Texture2D" uid="uid://cfpyr53hs60y4" path="res://trenchbroom/sprites/Explosion14.png" id="2_f14"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_explode"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_f01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f09")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f14")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 20.0
+}]
+
+[node name="RocketImpactSprite" type="AnimatedSprite3D" unique_id=966138092]
+pixel_size = 0.03125
+billboard = 1
+alpha_cut = 1
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_explode")
+animation = &"explode"
+script = ExtResource("1_script")
