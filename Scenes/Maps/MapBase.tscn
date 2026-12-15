@@ -1,8 +1,11 @@
-[gd_scene format=3 uid="uid://bpy2wucefwgmc"]
+[gd_scene format=4 uid="uid://bpy2wucefwgmc"]
 
 [ext_resource type="Texture2D" uid="uid://deoyb4vslbl7i" path="res://Assets/Images/mud_road_puresky_2k.hdr" id="1_8t71h"]
 [ext_resource type="PackedScene" uid="uid://b5ffpqm7j6bft" path="res://Scenes/Player/Player.tscn" id="2_s80ww"]
 [ext_resource type="PackedScene" uid="uid://c2vxr03dkocn0" path="res://Scenes/PoolContainer/PoolContainer.tscn" id="3_kbsj2"]
+[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="4_siifm"]
+[ext_resource type="Resource" uid="uid://snf8di8yeeh7" path="res://trenchbroom/configuration/fg_map_settings.tres" id="5_eomwm"]
+[ext_resource type="Texture2D" uid="uid://bxhw3pg2wodbn" path="res://trenchbroom/textures/128_brown_1.png" id="6_rn78y"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_4vvkg"]
 panorama = ExtResource("1_8t71h")
@@ -17,6 +20,29 @@ sky = SubResource("Sky_yojo5")
 glow_enabled = true
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ri1ak"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_et2sl"]
+albedo_texture = ExtResource("6_rn78y")
+metallic_specular = 0.0
+texture_filter = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xjc33"]
+_surfaces = [{
+"aabb": AABB(-2, -0.5, -2, 4, 1, 4),
+"attribute_data": PackedByteArray("AAAAvwAAAL4AAAA/AAAAvgAAAD8AAAA+AAAAvwAAAD4AAAA/AAAAPgAAAL8AAAA+AAAAvwAAAL4AAAA/AAAAvgAAAL8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAD8AAAA/AAAAPwAAAD8AAAC/AAAAPwAAAL8AAAC/AAAAPwAAAL8AAAC/AAAAvgAAAD8AAAC+AAAAPwAAAD4AAAC/AAAAPgAAAD8AAAA+AAAAvwAAAD4AAAC/AAAAvgAAAD8AAAC+"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_et2sl"),
+"name": "128_brown_1",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAQAAAAD8AAADAAAAAwAAAAD8AAADAAAAAwAAAAL8AAADAAAAAQAAAAL8AAADAAAAAwAAAAL8AAABAAAAAwAAAAL8AAADAAAAAwAAAAD8AAADAAAAAwAAAAD8AAABAAAAAwAAAAL8AAABAAAAAQAAAAL8AAABAAAAAQAAAAL8AAADAAAAAwAAAAL8AAADAAAAAwAAAAD8AAABAAAAAwAAAAD8AAADAAAAAQAAAAD8AAADAAAAAQAAAAD8AAABAAAAAQAAAAD8AAABAAAAAQAAAAD8AAADAAAAAQAAAAL8AAADAAAAAQAAAAL8AAABAAAAAQAAAAL8AAABAAAAAwAAAAL8AAABAAAAAwAAAAD8AAABAAAAAQAAAAD8AAABA/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7cc7q"]
+points = PackedVector3Array(2, 0.5, 2, 2, -0.5, 2, -2, 0.5, 2, -2, -0.5, 2, 2, 0.5, -2, 2, -0.5, -2, -2, 0.5, -2, -2, -0.5, -2)
 
 [node name="MapBase" type="Node" unique_id=1578751720]
 
@@ -33,3 +59,18 @@ navigation_mesh = SubResource("NavigationMesh_ri1ak")
 [node name="Player" parent="." unique_id=1488695217 instance=ExtResource("2_s80ww")]
 
 [node name="PoolContainer" parent="." unique_id=465118567 instance=ExtResource("3_kbsj2")]
+
+[node name="FuncGodotMap" type="Node3D" parent="." unique_id=2057930640]
+script = ExtResource("4_siifm")
+local_map_file = "uid://660ec7w24hue"
+map_settings = ExtResource("5_eomwm")
+metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
+
+[node name="entity_0_worldspawn" type="StaticBody3D" parent="FuncGodotMap" unique_id=1403706674]
+collision_mask = 0
+
+[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1364392678]
+mesh = SubResource("ArrayMesh_xjc33")
+
+[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1840156880]
+shape = SubResource("ConvexPolygonShape3D_7cc7q")

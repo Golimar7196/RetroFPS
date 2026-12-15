@@ -136,7 +136,18 @@ weapon-specific branches to `WeaponBase`.
 ## Known issues (not yet fixed)
 
 - `Classes/ScenePool.gd`: `push_error("No %s on $s", METHOD_IS_READY, ns.name)` is malformed (`$s` and argument
-  passing), so the error text is wrong.
+  passing), so the error text is wrong. `push_error` joins its arguments rather than formatting them; use
+  `"No %s on %s" % [METHOD_IS_READY, _packed_scene.resource_path]`. The same applies to the `pool_activate` check.
+- `ScenePool.add_new_scene()` leaks a node when a pooled scene fails the contract check: the new instance is neither
+  added to the tree nor freed, and every later `activate_next_scene()` creates another. Free the instance before
+  returning, or check the contract once when the pool is created.
+- `ScenePool` can hold freed nodes after a level change. `ObjectPool` is an autoload and outlives the level's
+  `PoolContainer`, so its pools keep references to the freed container and instances until `init_pools()` runs again
+  (one frame after the new level's `_ready`). An effect requested in that gap, or in a level with no `PoolContainer`,
+  would call methods on freed nodes. Nothing changes level yet, so this doesn't happen today. Fix with
+  `is_instance_valid()` guards, and clear the pools when the container leaves the tree.
+- `ScenePool.add_new_scene()` doesn't type the instantiated node. A pooled scene whose root isn't a `Node3D` fails
+  with an unclear runtime error when it's added to the typed `Array[Node3D]`. Both current pooled scenes are fine.
 - `HitBox.give_bonus()`: `min(_current_health, _current_health, max_health)` repeats an argument. It's harmless,
   but untidy.
 - Indentation is mixed: 14 scripts use spaces (`Scenes/Enemies/FSM/*`, `Weapons/Behaviours/*` and others), and the

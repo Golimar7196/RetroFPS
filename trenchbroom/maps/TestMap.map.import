@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://660ec7w24hue"
+path="res://.godot/imported/TestMap.map-3a5e5eb22dc66d688e0fdad35fa474b2.tres"
+
+[deps]
+
+source_file="res://trenchbroom/maps/TestMap.map"
+dest_files=["res://.godot/imported/TestMap.map-3a5e5eb22dc66d688e0fdad35fa474b2.tres"]
+
+[params]
+

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://cbvukdh5iatst"]
+
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_6obop"]
+[ext_resource type="Resource" uid="uid://crgpdahjaj" path="res://addons/func_godot/fgd/func_godot_fgd.tres" id="1_w3tja"]
+
+[resource]
+script = ExtResource("1_6obop")
+fgd_name = "RetroFPS"
+base_fgd_files = Array[Resource]([ExtResource("1_w3tja")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"
