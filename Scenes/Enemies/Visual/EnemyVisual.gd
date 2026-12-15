@@ -14,7 +14,8 @@ extends Node3D
 ## Emitted when an animation finishes. anim_name is the finished animation's name.
 signal animation_finished(anim_name: StringName)
 
-## The animation most recently requested through play(). Used for debugging.
+## The animation most recently requested through play(). Shown in the debug label,
+## and used by EnemyVisualSprite as the name it reports in animation_finished.
 var current_animation: StringName = &""
 
 

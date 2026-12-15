@@ -81,6 +81,9 @@ EnemyBase.tscn (CharacterBody3D, EnemyBase.gd)
 
 - Concrete enemies (`Grunt`, `Knight`, `Mutant`, `Zombie`) are **inherited scenes** of `EnemyBase.tscn`. They
   differ in exports (speed, damage, sounds, `fire_behaviour`) and in which attack states they include.
+- `GruntSprite` (V4) is a sprite version of `Grunt`. It inherits `EnemyBase.tscn`, not `Grunt.tscn`, so it doesn't
+  carry the 3D model. It copies Grunt's exports and Shoot state, and sets the base `AnimationTree` to inactive. The
+  base `EnemyVisual` node is still there but unused, because inherited scenes can't delete parent nodes.
 - `NodeStateMachine` registers every child `EnemyStateNode` by node name, injects itself through `set_machine()`,
   and enters `initial_state_path` deferred. It forwards `enemy_hit`, `enemy_died` and
   `animation_visual.animation_finished` to the current state. Entering the death state locks the machine.
@@ -89,13 +92,22 @@ EnemyBase.tscn (CharacterBody3D, EnemyBase.gd)
   - `EnemyBase._ready()` applies its `*_speed_scale` exports through `set_speed_scale()`.
   - Contract (`EnemyVisual.gd`): `play(anim, restart_if_current = false)`, `set_speed_scale(anim, speed_scale)`,
     `signal animation_finished(anim_name)` and `current_animation`.
-  - `EnemyVisualAnimationTree` is the 3D implementation, used by every current enemy through `EnemyBase.tscn`:
+  - `EnemyVisualAnimationTree` is the 3D implementation, used by every 3D enemy through `EnemyBase.tscn`:
     - `Melee`, `Shoot` and `Throw` travel to `"Attack"`, then to the attack inside it;
     - `restart_if_current` calls `start()` instead of `travel()` when that attack is already current (Melee uses this
       so back-to-back swings replay);
     - every other name travels on the root state machine;
     - unknown names and parameters cause a `push_warning`.
-  - A sprite implementation (roadmap V4) subclasses `EnemyVisual` the same way. States don't change.
+  - `EnemyVisualSprite` is the sprite implementation (roadmap V4), used by `GruntSprite`. States don't change.
+    - It plays a single-direction `AnimatedSprite3D` (`sprite` export). `animation_names` maps the state names to
+      the SpriteFrames names (`Walking` → `walk` and so on).
+    - It emits `animation_finished` with the **state** name (for example `"Death"`) when a non-looping animation
+      ends.
+    - Speed scales multiply the sprite's frame rate for that animation.
+    - If an animation is missing or has no frames, it warns, pauses the sprite on its current frame, and reports
+      the animation as finished on the next frame, so states such as Hurt and Death don't hang.
+    - The sprite must be a **direct child** of the enemy and set as `visuals`. That way it survives `disable_all()`
+      and stays on its last death frame as the corpse.
 - **State API** (`EnemyStateNode`): `enter_state()`, `update_state(delta)`, `exit_state()`,
   `on_enemy_hit(accumulated_damage)` and `animation_finished(anim_name)`. A state has `_sm`, `_enemy` and
   `_elapsed_time`.
@@ -175,6 +187,13 @@ weapon-specific branches to `WeaponBase`.
     `SignalHub.emit_on_player_health_changed(maxi(hit_box.get_health(), 0))`. The `maxi` stops the display showing
     a negative number.
   - Rejected: limiting health to 0 inside `HitBox`, because that would also change enemies.
+- **Short death animations cut off the death sounds** (`EnemyBase.disable_all()`, found while reviewing V4).
+  `disable_all()` runs when the death animation ends and frees every child except `visuals`, including
+  `SoundEffects`. The Grunt's death sound (0.74 s) plus the body-fall sound (1.74 s) need about 2.5 s. 3D death
+  animations are long enough; sprite ones may not be.
+  - Current workaround: hold the last death frame longer (`GruntSprite` frame 18 has `duration = 21`).
+  - Proposed fix: skip `sound_effects` in `disable_all()` as well as `visuals`, so the sounds finish whatever the
+    animation length.
 - `HitBox.give_bonus()`: `min(_current_health, _current_health, max_health)` repeats an argument. It's harmless,
   but untidy.
 - Indentation is mixed: 14 scripts use spaces (`Scenes/Enemies/FSM/*`, `Weapons/Behaviours/*` and others), and the

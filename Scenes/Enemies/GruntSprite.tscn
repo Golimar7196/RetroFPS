@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://bygdyv5jh6gow"]
+
+[ext_resource type="PackedScene" uid="uid://cgkguihuoonnp" path="res://Scenes/Enemies/EnemyBase.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bcadafrpu1xy3" path="res://Scenes/Enemies/Visual/EnemyVisualSprite.gd" id="2_visual"]
+[ext_resource type="PackedScene" uid="uid://bii0028878iwj" path="res://Scenes/Enemies/FSM/EnemyStateNodeShoot.tscn" id="3_shoot"]
+[ext_resource type="AudioStream" uid="uid://bo76e4f8aji0j" path="res://Assets/Sounds/SoundEffects/76960__Grunt_Death.wav" id="4_death"]
+[ext_resource type="AudioStream" uid="uid://bjlplgsnr6qcr" path="res://Assets/Sounds/SoundEffects/76957__Grunt_Grunt.wav" id="4_grunt"]
+[ext_resource type="AudioStream" uid="uid://c0m4it3g33v6r" path="res://Assets/Sounds/SoundEffects/76971__Grunt_Pain.wav" id="4_pain"]
+[ext_resource type="AudioStream" uid="uid://bate0ekelt6vh" path="res://Assets/Sounds/SoundEffects/128300__xenonn__layered-gunshot-4.wav" id="4_shot"]
+[ext_resource type="Texture2D" uid="uid://yp0nijppvrox" path="res://trenchbroom/sprites/TestEnemy01.png" id="5_f01"]
+[ext_resource type="Texture2D" uid="uid://b532d7jv4ntfg" path="res://trenchbroom/sprites/TestEnemy02.png" id="5_f02"]
+[ext_resource type="Texture2D" uid="uid://lnckvxffc8mo" path="res://trenchbroom/sprites/TestEnemy03.png" id="5_f03"]
+[ext_resource type="Texture2D" uid="uid://bs31k6yy70ud0" path="res://trenchbroom/sprites/TestEnemy04.png" id="5_f04"]
+[ext_resource type="Texture2D" uid="uid://dbrip5bo5kykw" path="res://trenchbroom/sprites/TestEnemy05.png" id="5_f05"]
+[ext_resource type="Texture2D" uid="uid://epom1pash2uw" path="res://trenchbroom/sprites/TestEnemy06.png" id="5_f06"]
+[ext_resource type="Texture2D" uid="uid://ni6cwuakdfjg" path="res://trenchbroom/sprites/TestEnemy07.png" id="5_f07"]
+[ext_resource type="Texture2D" uid="uid://bumge1s5y7ak3" path="res://trenchbroom/sprites/TestEnemy08.png" id="5_f08"]
+[ext_resource type="Texture2D" uid="uid://dwe3bid25xibc" path="res://trenchbroom/sprites/TestEnemy09.png" id="5_f09"]
+[ext_resource type="Texture2D" uid="uid://c7qopfh4rhbvf" path="res://trenchbroom/sprites/TestEnemy10.png" id="5_f10"]
+[ext_resource type="Texture2D" uid="uid://c6f5gjr2wj1kv" path="res://trenchbroom/sprites/TestEnemy11.png" id="5_f11"]
+[ext_resource type="Texture2D" uid="uid://hisc5aw463u4" path="res://trenchbroom/sprites/TestEnemy12.png" id="5_f12"]
+[ext_resource type="Texture2D" uid="uid://wdmh85s38ync" path="res://trenchbroom/sprites/TestEnemy13.png" id="5_f13"]
+[ext_resource type="Texture2D" uid="uid://bie68kkyxqqmf" path="res://trenchbroom/sprites/TestEnemy14.png" id="5_f14"]
+[ext_resource type="Texture2D" uid="uid://b3wmujb4in5kq" path="res://trenchbroom/sprites/TestEnemy15.png" id="5_f15"]
+[ext_resource type="Texture2D" uid="uid://dhfpkkfkw1x50" path="res://trenchbroom/sprites/TestEnemy16.png" id="5_f16"]
+[ext_resource type="Texture2D" uid="uid://bgflt14mda8f3" path="res://trenchbroom/sprites/TestEnemy17.png" id="5_f17"]
+[ext_resource type="Texture2D" uid="uid://bdhkc21poa6nt" path="res://trenchbroom/sprites/TestEnemy18.png" id="5_f18"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hitbox"]
+height = 1.8
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grunt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f17")
+}, {
+"duration": 21.0,
+"texture": ExtResource("5_f18")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f12")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f01")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f09")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f11")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f08")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[node name="GruntSprite" unique_id=801783387 node_paths=PackedStringArray("visuals", "animation_visual") instance=ExtResource("1_base")]
+speed = 1.2
+walk_speed_scale = 0.8
+shoot_speed_scale = 0.6
+shoot_damage = 8
+death_sound = ExtResource("4_death")
+grunt_sound = ExtResource("4_grunt")
+pain_sound = ExtResource("4_pain")
+shoot_sound = ExtResource("4_shot")
+visuals = NodePath("Sprite")
+animation_visual = NodePath("EnemyVisualSprite")
+
+[node name="EnemyStateNodeWalking" parent="NodeStateMachine" parent_id_path=PackedInt32Array(1846333380) index="1" unique_id=400827659]
+to_shoot_throw = NodePath("../EnemyStateNodeShoot")
+
+[node name="EnemyStateNodeShoot" parent="NodeStateMachine" parent_id_path=PackedInt32Array(1846333380) index="4" unique_id=1403793662 instance=ExtResource("3_shoot")]
+to_walk = NodePath("../EnemyStateNodeWalking")
+debounce = 0.16
+
+[node name="HitBox" parent="." index="2" unique_id=697678581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+start_health = 100
+shape_resource = SubResource("CapsuleShape3D_hitbox")
+
+[node name="AnimationTree" parent="." index="10" unique_id=794163179]
+active = false
+
+[node name="Sprite" type="AnimatedSprite3D" parent="." index="14" unique_id=2019751195]
+cast_shadow = 0
+offset = Vector2(0, 79)
+pixel_size = 0.0115
+billboard = 2
+alpha_cut = 1
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_grunt")
+animation = &"idle"
+
+[node name="EnemyVisualSprite" type="Node3D" parent="." index="15" unique_id=1629791121 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_visual")
+sprite = NodePath("../Sprite")
