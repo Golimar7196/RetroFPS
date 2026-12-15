@@ -5,11 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://b5ffpqm7j6bft" path="res://Scenes/Player/Player.tscn" id="4_mosbd"]
 [ext_resource type="PackedScene" uid="uid://dn4dq4s0cep0x" path="res://Scenes/Utils/ScreenShot/ScreenShot.tscn" id="4_sw2t2"]
 [ext_resource type="PackedScene" uid="uid://c2vxr03dkocn0" path="res://Scenes/PoolContainer/PoolContainer.tscn" id="5_mosbd"]
+[ext_resource type="PackedScene" uid="uid://cy6yub0wvdgau" path="res://Scenes/Pickups/HealthPickup/MediumHealthPickupSprite.tscn" id="7_pvthi"]
 [ext_resource type="PackedScene" uid="uid://cmjwymf4dp410" path="res://Scenes/Pickups/WeaponBox/WeaponBox.tscn" id="9_eomkp"]
 [ext_resource type="AudioStream" uid="uid://nyj6a06vve2t" path="res://Assets/Sounds/Music/Quake Parallel Dimensions.ogg" id="10_7tkot"]
 [ext_resource type="PackedScene" uid="uid://pdeekl6usl7d" path="res://Scenes/Pickups/AmmoBox/AmmoBox.tscn" id="10_oy1ta"]
-[ext_resource type="PackedScene" uid="uid://dtc5vwk47x6gh" path="res://Scenes/Pickups/HealthPickup/MediumHealthPickup.tscn" id="11_oy1ta"]
-[ext_resource type="PackedScene" uid="uid://belf4tptt4ubi" path="res://Scenes/Pickups/HealthPickup/LargeHealthPickupBase.tscn" id="12_f4uot"]
 [ext_resource type="PackedScene" uid="uid://bclpnrwjiwnf4" path="res://Scenes/Pickups/Keys/KeyBase.tscn" id="12_pvthi"]
 [ext_resource type="PackedScene" uid="uid://c0qcrq4ggrdxj" path="res://Scenes/LevelEnd/LevelEnd.tscn" id="13_pvthi"]
 [ext_resource type="PackedScene" uid="uid://c3jdxxsuebmel" path="res://Scenes/Enemies/Mutant.tscn" id="14_8y3jd"]
@@ -247,11 +246,14 @@ parameters/looping = true
 
 [node name="HealthPickups" type="Node3D" parent="Pickups" unique_id=1117260560]
 
-[node name="MediumHealthPickup" parent="Pickups/HealthPickups" unique_id=1880760018 instance=ExtResource("11_oy1ta")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.90000004, 7)
-
-[node name="LargeHealthPickup" parent="Pickups/HealthPickups" unique_id=1303650420 instance=ExtResource("12_f4uot")]
+[node name="MediumHealthPickupSprite" parent="Pickups/HealthPickups" unique_id=1880760018 instance=ExtResource("7_pvthi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90000004, 7)
+
+[node name="MediumHealthPickupSprite2" parent="Pickups/HealthPickups" unique_id=1752503953 instance=ExtResource("7_pvthi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.90000004, 7)
+
+[node name="Sprite3D" parent="Pickups/HealthPickups/MediumHealthPickupSprite2" index="1" unique_id=1276781380]
+shaded = false
 
 [node name="WeaponPickups" type="Node3D" parent="Pickups" unique_id=1449610604]
 
@@ -305,3 +307,5 @@ bottom_y = 0.15
 
 [node name="Mutant" parent="." unique_id=801783387 instance=ExtResource("14_8y3jd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, -5)
+
+[editable path="Pickups/HealthPickups/MediumHealthPickupSprite2"]
