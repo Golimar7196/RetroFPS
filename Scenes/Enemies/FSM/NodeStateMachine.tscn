@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bt3xx2u0hk16n"]
+
+[ext_resource type="Script" uid="uid://5komp62ecigi" path="res://Scenes/Enemies/FSM/NodeStateMachine.gd" id="1_itqcj"]
+
+[node name="NodeStateMachine" type="Node" unique_id=1846333380]
+script = ExtResource("1_itqcj")

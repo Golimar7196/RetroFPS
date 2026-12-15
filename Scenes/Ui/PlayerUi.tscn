@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bkfglmhu266a3"]
+
+[ext_resource type="Texture2D" uid="uid://c5420qjprcxae" path="res://Assets/Images/Crosshair.png" id="1_5okec"]
+[ext_resource type="Script" uid="uid://ckh4w0k24iewg" path="res://Scenes/Ui/PlayerUi.gd" id="1_xk5rh"]
+[ext_resource type="Texture2D" uid="uid://bed4mpd0g3bty" path="res://Assets/Textures/Dot.png" id="2_gbbv4"]
+[ext_resource type="Texture2D" uid="uid://d1a56jogntr44" path="res://Assets/Ui/Panel/panel-000.png" id="4_meyou"]
+[ext_resource type="PackedScene" uid="uid://dsu86fk4lxtu3" path="res://Scenes/Ui/UiPlayerHealth.tscn" id="5_7ccu1"]
+[ext_resource type="PackedScene" uid="uid://d34oiiaek3rph" path="res://Scenes/Ui/UiAmmoStatus.tscn" id="6_u6m4i"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ri1ak"]
+particle_flag_disable_z = true
+radial_velocity_min = 19.999977
+radial_velocity_max = 29.999977
+gravity = Vector3(0, 15, 0)
+scale_min = 0.02
+scale_max = 0.04
+color = Color(1.6352574, 0.2969995, 0.3095653, 1)
+
+[node name="PlayerUi" type="Control" unique_id=1079720885]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_xk5rh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=376368383]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5okec")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=924884236]
+emitting = false
+amount = 16
+texture = ExtResource("2_gbbv4")
+lifetime = 0.15000000000000002
+one_shot = true
+explosiveness = 0.78
+process_material = SubResource("ParticleProcessMaterial_ri1ak")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=528398178]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -464.0
+offset_top = -168.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=25801656]
+self_modulate = Color(0.12941177, 0.12941177, 0.12941177, 1)
+layout_mode = 2
+texture = ExtResource("4_meyou")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1293295396]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="UiPlayerHealth" parent="MarginContainer/HBoxContainer" unique_id=405838520 instance=ExtResource("5_7ccu1")]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=661904858]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+
+[node name="UiAmmoStatus" parent="MarginContainer/HBoxContainer" unique_id=329260273 instance=ExtResource("6_u6m4i")]
+layout_mode = 2
+
+[node name="UiAmmoStatus2" parent="MarginContainer/HBoxContainer" unique_id=480034842 instance=ExtResource("6_u6m4i")]
+layout_mode = 2
+weapon_type = 3
+
+[node name="UiAmmoStatus3" parent="MarginContainer/HBoxContainer" unique_id=1335802758 instance=ExtResource("6_u6m4i")]
+layout_mode = 2
+weapon_type = 0
+
+[node name="UiAmmoStatus4" parent="MarginContainer/HBoxContainer" unique_id=1278615384 instance=ExtResource("6_u6m4i")]
+layout_mode = 2
+weapon_type = 2

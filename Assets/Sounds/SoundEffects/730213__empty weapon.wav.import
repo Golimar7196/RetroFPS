@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dth6dckw4iej"
+path="res://.godot/imported/730213__empty weapon.wav-d5b5e81e9b910eb34beceb4851b803ee.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SoundEffects/730213__empty weapon.wav"
+dest_files=["res://.godot/imported/730213__empty weapon.wav-d5b5e81e9b910eb34beceb4851b803ee.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

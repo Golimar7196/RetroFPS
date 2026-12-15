@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://cmjwymf4dp410"]
+
+[ext_resource type="PackedScene" uid="uid://dqyswlx7b2hnc" path="res://Assets/Models/Guns/Pistol.glb" id="1_ch8mn"]
+[ext_resource type="Script" uid="uid://rowuoenughan" path="res://Scenes/Pickups/WeaponBox/WeaponBox.gd" id="1_ogwd5"]
+[ext_resource type="PackedScene" uid="uid://6u6n1wcu8quv" path="res://Assets/Models/Guns/NailGun.glb" id="2_ogwd5"]
+[ext_resource type="PackedScene" uid="uid://d4bcn8ho228nq" path="res://Assets/Models/Guns/GrenadeLauncher.glb" id="3_6lche"]
+[ext_resource type="PackedScene" uid="uid://dc5writb1yd6j" path="res://Assets/Models/Guns/RocketLauncher.glb" id="4_bd8xe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6lche"]
+
+[sub_resource type="Animation" id="Animation_ch8mn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ogwd5"]
+resource_name = "show"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.6, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.1, 0), Vector3(0, -0.1, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.4, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1), Vector3(0.9, 0.9, 0.9), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6lche"]
+_data = {
+&"RESET": SubResource("Animation_ch8mn"),
+&"show": SubResource("Animation_ogwd5")
+}
+
+[node name="WeaponBox" type="Area3D" unique_id=979012185]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ogwd5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1328146052]
+shape = SubResource("BoxShape3D_6lche")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=9217136]
+
+[node name="Pistol2" parent="Pivot" unique_id=358559865 instance=ExtResource("1_ch8mn")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="NailGun2" parent="Pivot" unique_id=2120810367 instance=ExtResource("2_ogwd5")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="GrenadeLauncher2" parent="Pivot" unique_id=431932590 instance=ExtResource("3_6lche")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="RocketLauncher2" parent="Pivot" unique_id=607026722 instance=ExtResource("4_bd8xe")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=246899136]
+libraries/ = SubResource("AnimationLibrary_6lche")
+autoplay = &"show"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

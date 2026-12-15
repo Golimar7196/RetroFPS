@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d34oiiaek3rph"]
+
+[ext_resource type="Script" uid="uid://yvxai8m7erv" path="res://Scenes/Ui/UiAmmoStatus.gd" id="1_1e4t4"]
+[ext_resource type="Texture2D" uid="uid://3gbt5q7ol8ar" path="res://Assets/Images/Pistol.png" id="1_ckjya"]
+[ext_resource type="LabelSettings" uid="uid://dc0qbjbt85100" path="res://Resources/TextLabel.tres" id="2_1e4t4"]
+
+[node name="UiAmmoStatus" type="VBoxContainer" unique_id=329260273]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -45.5
+offset_right = 32.0
+offset_bottom = 45.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+script = ExtResource("1_1e4t4")
+
+[node name="Image" type="TextureRect" parent="." unique_id=611129371]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+texture = ExtResource("1_ckjya")
+
+[node name="AmmoLabel" type="Label" parent="." unique_id=1868789447]
+visible = false
+layout_mode = 2
+text = "100"
+label_settings = ExtResource("2_1e4t4")
+horizontal_alignment = 1
+vertical_alignment = 1

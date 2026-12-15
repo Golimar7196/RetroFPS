@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c0qcrq4ggrdxj"]
+
+[ext_resource type="Shader" uid="uid://bxlb2wshlsow3" path="res://Scenes/Shaders/LevelEndShader.tres" id="1_sfv5m"]
+[ext_resource type="Script" uid="uid://cx45phcpugidg" path="res://Scenes/LevelEnd/LevelEnd.gd" id="1_ymtc0"]
+[ext_resource type="FontFile" uid="uid://crhkbsfsdn0fo" path="res://Assets/Fonts/NovaSquare-Regular.ttf" id="3_8fyd4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sc6to"]
+size = Vector3(4, 6, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sc6to"]
+render_priority = 0
+shader = ExtResource("1_sfv5m")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ri1ak"]
+material = SubResource("ShaderMaterial_sc6to")
+size = Vector2(4, 6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_oy21t"]
+font = ExtResource("3_8fyd4")
+font_size = 48
+outline_size = 10
+outline_color = Color(0.056291588, 0.056291603, 0.056291595, 1)
+
+[node name="LevelEnd" type="Node3D" unique_id=529742018]
+script = ExtResource("1_ymtc0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2060215265]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=217284239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_sc6to")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2032881111]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1164009756]
+shape = SubResource("BoxShape3D_sc6to")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1876779530]
+mesh = SubResource("QuadMesh_ri1ak")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=785375335]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=428258731]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.0
+offset_top = -29.5
+offset_right = 207.0
+offset_bottom = 29.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "You need the key!"
+label_settings = SubResource("LabelSettings_oy21t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

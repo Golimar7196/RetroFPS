@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://pdeekl6usl7d"]
+
+[ext_resource type="Script" uid="uid://dnv4fxhyut6tw" path="res://Scenes/Pickups/AmmoBox/AmmoBox.gd" id="1_cwadl"]
+[ext_resource type="PackedScene" uid="uid://b3fn0u0j3vixp" path="res://Assets/Models/Ammo/Bullet.glb" id="1_jsd6x"]
+[ext_resource type="PackedScene" uid="uid://bb5gnxhu0fqmu" path="res://Assets/Models/Ammo/Grenade.glb" id="2_cwadl"]
+[ext_resource type="PackedScene" uid="uid://bxrwsmwp2bam8" path="res://Assets/Models/Ammo/Rocket.glb" id="3_lfur8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ri1ak"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6p58g"]
+albedo_color = Color(0.9088109, 0.9088109, 0.9088109, 1)
+metallic = 1.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_r1jy4"]
+size = Vector3(0.08, 0.14, 0.08)
+
+[sub_resource type="Animation" id="Animation_lfur8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6p58g"]
+resource_name = "show"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.4, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.05, 0), Vector3(0, -0.05, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(6.2831855, 6.2831855, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.6, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1), Vector3(0.9, 0.9, 0.9), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r1jy4"]
+_data = {
+&"RESET": SubResource("Animation_lfur8"),
+&"show": SubResource("Animation_6p58g")
+}
+
+[node name="AmmoBox" type="Area3D" unique_id=1834454904]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_cwadl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1158254240]
+shape = SubResource("BoxShape3D_ri1ak")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=334259345]
+
+[node name="Bullets" type="Node3D" parent="Pivot" unique_id=2119459547]
+
+[node name="Bullet1" parent="Pivot/Bullets" unique_id=233219014 instance=ExtResource("1_jsd6x")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.1, 0, 0)
+
+[node name="Bullet2" parent="Pivot/Bullets" unique_id=87987215 instance=ExtResource("1_jsd6x")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="Bullet3" parent="Pivot/Bullets" unique_id=1067578330 instance=ExtResource("1_jsd6x")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.1, 0, 0)
+
+[node name="Nails" type="Node3D" parent="Pivot" unique_id=1299136338]
+
+[node name="Nails1" type="MeshInstance3D" parent="Pivot/Nails" unique_id=419564703]
+transform = Transform3D(0.8, 0, 0, 0, -3.4969112e-08, 0.8, 0, -0.8, -3.4969112e-08, -0.1, 0, 0)
+material_override = SubResource("StandardMaterial3D_6p58g")
+mesh = SubResource("PrismMesh_r1jy4")
+skeleton = NodePath("../..")
+
+[node name="Nails2" type="MeshInstance3D" parent="Pivot/Nails" unique_id=1207478554]
+transform = Transform3D(0.8, 0, 0, 0, -3.4969112e-08, 0.8, 0, -0.8, -3.4969112e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_6p58g")
+mesh = SubResource("PrismMesh_r1jy4")
+skeleton = NodePath("../..")
+
+[node name="Nails3" type="MeshInstance3D" parent="Pivot/Nails" unique_id=509653243]
+transform = Transform3D(0.8, 0, 0, 0, -3.4969112e-08, 0.8, 0, -0.8, -3.4969112e-08, 0.1, 0, 0)
+material_override = SubResource("StandardMaterial3D_6p58g")
+mesh = SubResource("PrismMesh_r1jy4")
+skeleton = NodePath("../..")
+
+[node name="Grenades" type="Node3D" parent="Pivot" unique_id=1498133832]
+
+[node name="Grenade1" parent="Pivot/Grenades" unique_id=1115837373 instance=ExtResource("2_cwadl")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.1, 0, 0)
+
+[node name="Grenade2" parent="Pivot/Grenades" unique_id=2056918429 instance=ExtResource("2_cwadl")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="Grenade3" parent="Pivot/Grenades" unique_id=179384194 instance=ExtResource("2_cwadl")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.1, 0, 0)
+
+[node name="Rockets" type="Node3D" parent="Pivot" unique_id=1192581431]
+
+[node name="Rocket1" parent="Pivot/Rockets" unique_id=139143890 instance=ExtResource("3_lfur8")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.1, 0, 0)
+
+[node name="Rocket2" parent="Pivot/Rockets" unique_id=1118526449 instance=ExtResource("3_lfur8")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Rocket3" parent="Pivot/Rockets" unique_id=1106636500 instance=ExtResource("3_lfur8")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.1, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1927453704]
+libraries/ = SubResource("AnimationLibrary_r1jy4")
+autoplay = &"show"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

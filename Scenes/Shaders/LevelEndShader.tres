@@ -1,0 +1,40 @@
+[gd_resource type="VisualShader" format=3 uid="uid://bxlb2wshlsow3"]
+
+[ext_resource type="Texture2D" uid="uid://hki1e8xyfdev" path="res://Assets/Textures/LavaNoise.png" id="1_ybu7q"]
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_xdc2t"]
+constant = Color(0.3137255, 0.36078432, 0.8235294, 1)
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_3wehg"]
+texture = ExtResource("1_ybu7q")
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_jrtll"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 2
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_ainpb"]
+default_input_values = [1, Vector2(0.1, 0.1), 2, Vector2(0, 0)]
+
+[sub_resource type="VisualShaderNodeUVPolarCoord" id="VisualShaderNodeUVPolarCoord_v661f"]
+default_input_values = [1, Vector2(0.5, 0.5), 2, 2.0, 3, 0.0]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_g7dsk"]
+input_name = "time"
+
+[resource]
+flags/unshaded = true
+flags/shadows_disabled = true
+nodes/fragment/2/node = SubResource("VisualShaderNodeColorConstant_xdc2t")
+nodes/fragment/2/position = Vector2(-400, -32)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_3wehg")
+nodes/fragment/3/position = Vector2(-464, 288)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorOp_jrtll")
+nodes/fragment/4/position = Vector2(-96, 208)
+nodes/fragment/5/node = SubResource("VisualShaderNodeUVFunc_ainpb")
+nodes/fragment/5/position = Vector2(-868.55536, 123.66058)
+nodes/fragment/6/node = SubResource("VisualShaderNodeUVPolarCoord_v661f")
+nodes/fragment/6/position = Vector2(-1280, 32)
+nodes/fragment/7/node = SubResource("VisualShaderNodeInput_g7dsk")
+nodes/fragment/7/position = Vector2(-1392, 384)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 1, 2, 0, 4, 0, 4, 0, 0, 0, 5, 0, 3, 0, 6, 0, 5, 0, 7, 0, 5, 2)

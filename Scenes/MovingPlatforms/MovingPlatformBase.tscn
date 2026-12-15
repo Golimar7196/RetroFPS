@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bxp1731d5wd7x"]
+
+[ext_resource type="Texture2D" uid="uid://sgsmmx4tihjx" path="res://Assets/Textures/TinyTexturePack/256x256/Metal/Metal_07-256x256.png" id="1_wywqu"]
+[ext_resource type="Script" uid="uid://cc37wa5o81gvr" path="res://Scenes/MovingPlatforms/MovingPlatformBase.gd" id="1_yp2h3"]
+[ext_resource type="AudioStream" uid="uid://c2unsl13cmtrc" path="res://Assets/Sounds/SoundEffects/368737__Lift.wav" id="2_w0yfv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1mdby"]
+albedo_texture = ExtResource("1_wywqu")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ri1ak"]
+material = SubResource("StandardMaterial3D_1mdby")
+size = Vector3(3.5, 0.5, 1.8)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yp2h3"]
+points = PackedVector3Array(-1.75, -0.25, -0.9, -1.75, 0.25, -0.9, 1.75, -0.25, -0.9, -1.75, -0.25, 0.9, -1.75, 0.25, 0.9, 1.75, 0.25, -0.9, 1.75, -0.25, 0.9, 1.75, 0.25, 0.9)
+
+[node name="MovingPlatformBase" type="AnimatableBody3D" unique_id=324219728]
+script = ExtResource("1_yp2h3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1469721603]
+mesh = SubResource("BoxMesh_ri1ak")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=770744583]
+shape = SubResource("ConvexPolygonShape3D_yp2h3")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="." unique_id=446064102]
+stream = ExtResource("2_w0yfv")

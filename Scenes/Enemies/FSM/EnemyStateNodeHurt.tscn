@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dovwd8t0qw5o4"]
+
+[ext_resource type="Script" uid="uid://c2bga733twnaw" path="res://Scenes/Enemies/FSM/EnemyStateNodeHurt.gd" id="1_wqp1f"]
+
+[node name="EnemyStateNodeHurt" type="Node" unique_id=1567899088]
+script = ExtResource("1_wqp1f")
+metadata/_custom_type_script = "uid://4tjb0ii8scem"

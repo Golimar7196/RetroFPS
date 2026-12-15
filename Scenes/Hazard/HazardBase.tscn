@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ctyl76ky6amy5"]
+
+[ext_resource type="Shader" uid="uid://32k2ysjca7k7" path="res://Scenes/Shaders/LavaShader.tres" id="1_w1vrm"]
+[ext_resource type="Script" uid="uid://vvfe6tw6y5o6" path="res://Scenes/Hazard/HazardBase.gd" id="1_whshc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2h24r"]
+render_priority = 0
+shader = ExtResource("1_w1vrm")
+shader_parameter/Speed = 0.0150000007125
+shader_parameter/Displacement = 0.2770000131575
+shader_parameter/Min = 0.0910000043225
+shader_parameter/Max = 0.22000001045
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ri1ak"]
+material = SubResource("ShaderMaterial_2h24r")
+size = Vector2(6, 6)
+subdivide_width = 128
+subdivide_depth = 128
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w1vrm"]
+size = Vector3(6, 0.2, 5.9)
+
+[node name="HazardBase" type="Node3D" unique_id=256668858]
+script = ExtResource("1_whshc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1219251622]
+mesh = SubResource("PlaneMesh_ri1ak")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=113053745]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=514756413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.049999952)
+shape = SubResource("BoxShape3D_w1vrm")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

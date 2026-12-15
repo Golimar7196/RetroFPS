@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://crjc5n2tktxsu"]
+
+[ext_resource type="Script" uid="uid://cttf3korxwhjm" path="res://Scenes/Enemies/FSM/EnemyStateNodeMelee.gd" id="1_i2hfw"]
+
+[node name="EnemyStateNodeMelee" type="Node" unique_id=1979635587]
+script = ExtResource("1_i2hfw")

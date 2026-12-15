@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c2vxr03dkocn0"]
+
+[ext_resource type="Script" uid="uid://bfochfwylp38q" path="res://Scenes/PoolContainer/PoolContainer.gd" id="1_domrk"]
+
+[node name="PoolContainer" type="Node3D" unique_id=465118567]
+script = ExtResource("1_domrk")
+
+[node name="Sounds" type="AudioStreamPlayer" parent="." unique_id=1686304468]

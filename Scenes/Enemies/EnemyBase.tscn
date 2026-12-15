@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://cgkguihuoonnp"]
+
+[ext_resource type="Script" uid="uid://dmtwh2w81x5ug" path="res://Scenes/Enemies/EnemyBase.gd" id="1_1jriu"]
+[ext_resource type="PackedScene" uid="uid://cwptpjsaldb32" path="res://Scenes/Utils/HitBox/HitBox.tscn" id="1_m825a"]
+[ext_resource type="PackedScene" uid="uid://dyw2pkoa1fmpb" path="res://Scenes/Utils/PlayerRef/PlayerRef.tscn" id="2_bqmqm"]
+[ext_resource type="PackedScene" uid="uid://d0lpo6nmwjxcg" path="res://Scenes/Enemies/FSM/EnemyStateNodeIdle.tscn" id="3_8xa0q"]
+[ext_resource type="PackedScene" uid="uid://bu4amxscn2rv0" path="res://Scenes/Enemies/FSM/EnemyStateNodeWalking.tscn" id="4_c3bhv"]
+[ext_resource type="PackedScene" uid="uid://bt3xx2u0hk16n" path="res://Scenes/Enemies/FSM/NodeStateMachine.tscn" id="4_p7rdl"]
+[ext_resource type="PackedScene" uid="uid://dovwd8t0qw5o4" path="res://Scenes/Enemies/FSM/EnemyStateNodeHurt.tscn" id="5_ag4gv"]
+[ext_resource type="PackedScene" uid="uid://qfrcohhput8n" path="res://Scenes/Enemies/FSM/EnemyStateNodeDeath.tscn" id="6_8d2r2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhdg8"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="Animation" id="Animation_1jriu"]
+resource_name = "Death"
+
+[sub_resource type="Animation" id="Animation_p7rdl"]
+resource_name = "Hurt"
+
+[sub_resource type="Animation" id="Animation_8xa0q"]
+resource_name = "Idle"
+
+[sub_resource type="Animation" id="Animation_c3bhv"]
+resource_name = "Melee"
+
+[sub_resource type="Animation" id="Animation_ag4gv"]
+resource_name = "Shoot"
+
+[sub_resource type="Animation" id="Animation_8d2r2"]
+resource_name = "Throw"
+
+[sub_resource type="Animation" id="Animation_gth0b"]
+resource_name = "Walking"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rjkjj"]
+_data = {
+&"Death": SubResource("Animation_1jriu"),
+&"Hurt": SubResource("Animation_p7rdl"),
+&"Idle": SubResource("Animation_8xa0q"),
+&"Melee": SubResource("Animation_c3bhv"),
+&"Shoot": SubResource("Animation_ag4gv"),
+&"Throw": SubResource("Animation_8d2r2"),
+&"Walking": SubResource("Animation_gth0b")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8xa0q"]
+animation = &"Melee"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_c3bhv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_bqmqm"]
+graph_offset = Vector2(-277.6, -12.8)
+nodes/Speed/node = SubResource("AnimationNodeTimeScale_c3bhv")
+nodes/Speed/position = Vector2(16, 112)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_8xa0q")
+nodes/Animation/position = Vector2(-240, 144)
+node_connections = [&"output", 0, &"Speed", &"Speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1jriu"]
+animation = &"Shoot"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_p7rdl"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1jriu"]
+graph_offset = Vector2(-396.8, -29.6)
+nodes/Speed/node = SubResource("AnimationNodeTimeScale_p7rdl")
+nodes/Speed/position = Vector2(32, 112)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_1jriu")
+nodes/Animation/position = Vector2(-258.4, 152.4)
+node_connections = [&"output", 0, &"Speed", &"Speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p7rdl"]
+animation = &"Throw"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8xa0q"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_c3bhv"]
+graph_offset = Vector2(-353.6, -21.6)
+nodes/Speed/node = SubResource("AnimationNodeTimeScale_8xa0q")
+nodes/Speed/position = Vector2(0, 128)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_p7rdl")
+nodes/Animation/position = Vector2(-272, 144)
+node_connections = [&"output", 0, &"Speed", &"Speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bqmqm"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1jriu"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p7rdl"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ag4gv"]
+states/Melee/node = SubResource("AnimationNodeBlendTree_bqmqm")
+states/Melee/position = Vector2(563.76, 215.2)
+states/Shoot/node = SubResource("AnimationNodeBlendTree_1jriu")
+states/Shoot/position = Vector2(566, 104)
+states/Throw/node = SubResource("AnimationNodeBlendTree_c3bhv")
+states/Throw/position = Vector2(566.8, -2.4000015)
+transitions = ["Start", "Throw", SubResource("AnimationNodeStateMachineTransition_bqmqm"), "Start", "Shoot", SubResource("AnimationNodeStateMachineTransition_1jriu"), "Start", "Melee", SubResource("AnimationNodeStateMachineTransition_p7rdl")]
+graph_offset = Vector2(11, -73)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c3bhv"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bqmqm"]
+animation = &"Hurt"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1jriu"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_p7rdl"]
+graph_offset = Vector2(-472, -59.2)
+nodes/Speed/node = SubResource("AnimationNodeTimeScale_1jriu")
+nodes/Speed/position = Vector2(32, 112)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_bqmqm")
+nodes/Animation/position = Vector2(-288, 96)
+node_connections = [&"output", 0, &"Speed", &"Speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5hnxe"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_851uw"]
+animation = &"Walking"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_i2wth"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_orlko"]
+graph_offset = Vector2(-450.4, -13.6)
+nodes/Speed/node = SubResource("AnimationNodeTimeScale_i2wth")
+nodes/Speed/position = Vector2(-16, 144)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_851uw")
+nodes/Animation/position = Vector2(-304, 144)
+node_connections = [&"output", 0, &"Speed", &"Speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ag4gv"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8d2r2"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gth0b"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rjkjj"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5hnxe"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_851uw"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i2wth"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_orlko"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jx4os"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fi3xw"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ri1ak"]
+states/Attack/node = SubResource("AnimationNodeStateMachine_ag4gv")
+states/Attack/position = Vector2(752.88, 99.23194)
+states/Death/node = SubResource("AnimationNodeAnimation_c3bhv")
+states/Death/position = Vector2(752.39996, 231.51999)
+states/End/position = Vector2(944.00006, 96.874084)
+states/Hurt/node = SubResource("AnimationNodeBlendTree_p7rdl")
+states/Hurt/position = Vector2(559.6, 232)
+states/Idle/node = SubResource("AnimationNodeAnimation_5hnxe")
+states/Idle/position = Vector2(402, 99.23993)
+states/Start/position = Vector2(220.8, 100.05115)
+states/Walking/node = SubResource("AnimationNodeBlendTree_orlko")
+states/Walking/position = Vector2(566, -11.9232025)
+transitions = ["Hurt", "Death", SubResource("AnimationNodeStateMachineTransition_ag4gv"), "Walking", "Attack", SubResource("AnimationNodeStateMachineTransition_8d2r2"), "Attack", "Walking", SubResource("AnimationNodeStateMachineTransition_gth0b"), "Attack", "Hurt", SubResource("AnimationNodeStateMachineTransition_rjkjj"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_5hnxe"), "Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_851uw"), "Idle", "Walking", SubResource("AnimationNodeStateMachineTransition_i2wth"), "Walking", "Idle", SubResource("AnimationNodeStateMachineTransition_orlko"), "Walking", "Hurt", SubResource("AnimationNodeStateMachineTransition_jx4os"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_fi3xw")]
+graph_offset = Vector2(-8, -124)
+
+[node name="EnemyBase" type="CharacterBody3D" unique_id=801783387 groups=["Enemy"]]
+collision_layer = 32
+collision_mask = 3
+script = ExtResource("1_1jriu")
+
+[node name="NodeStateMachine" parent="." unique_id=1846333380 node_paths=PackedStringArray("enemy") instance=ExtResource("4_p7rdl")]
+enemy = NodePath("..")
+initial_state_path = NodePath("EnemyStateNodeIdle")
+
+[node name="EnemyStateNodeIdle" parent="NodeStateMachine" unique_id=997420259 instance=ExtResource("3_8xa0q")]
+to_walk = NodePath("../EnemyStateNodeWalking")
+
+[node name="EnemyStateNodeWalking" parent="NodeStateMachine" unique_id=400827659 instance=ExtResource("4_c3bhv")]
+to_idle = NodePath("../EnemyStateNodeIdle")
+to_hurt = NodePath("../EnemyStateNodeHurt")
+
+[node name="EnemyStateNodeHurt" parent="NodeStateMachine" unique_id=1567899088 instance=ExtResource("5_ag4gv")]
+to_idle = NodePath("../EnemyStateNodeIdle")
+
+[node name="EnemyStateNodeDeath" parent="NodeStateMachine" unique_id=1241544345 instance=ExtResource("6_8d2r2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=982206269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_qhdg8")
+
+[node name="HitBox" parent="." unique_id=697678581 instance=ExtResource("1_m825a")]
+collision_layer = 64
+start_health = 35
+
+[node name="SoundEffects" type="AudioStreamPlayer3D" parent="." unique_id=324404283]
+unit_size = 30.0
+bus = &"SoundEffects"
+
+[node name="PlayerRef" parent="." unique_id=1798304296 instance=ExtResource("2_bqmqm")]
+
+[node name="AccumulatedDamageTimer" type="Timer" parent="." unique_id=43159081]
+wait_time = 3.0
+autostart = true
+
+[node name="GruntTimer" type="Timer" parent="." unique_id=313199229]
+wait_time = 3.0
+
+[node name="PlayerDetect" type="RayCast3D" parent="." unique_id=624147047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, 0, -200)
+collision_mask = 3
+
+[node name="NavAgent" type="NavigationAgent3D" parent="." unique_id=815668387]
+path_height_offset = 0.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=247102183]
+libraries/ = SubResource("AnimationLibrary_rjkjj")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=794163179]
+tree_root = SubResource("AnimationNodeStateMachine_ri1ak")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Attack/Melee/Speed/scale = 1.0
+parameters/Attack/Shoot/Speed/scale = 1.0
+parameters/Attack/Throw/Speed/scale = 1.0
+parameters/Hurt/Speed/scale = 1.0
+parameters/Walking/Speed/scale = 1.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=476395870]
+visible = false
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2026641950]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -143.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "adsdafda"
+horizontal_alignment = 2
+
+[node name="ThrowPoint" type="Marker3D" parent="." unique_id=728458361]
+
+[connection signal="died" from="HitBox" to="." method="_on_hit_box_died"]
+[connection signal="hit" from="HitBox" to="." method="_on_hit_box_hit"]
+[connection signal="timeout" from="AccumulatedDamageTimer" to="." method="_on_accumulated_damage_timer_timeout"]
+[connection signal="timeout" from="GruntTimer" to="." method="_on_grunt_timer_timeout"]

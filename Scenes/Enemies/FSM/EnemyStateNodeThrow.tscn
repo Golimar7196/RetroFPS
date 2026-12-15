@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b4bkvo85ojk0n"]
+
+[ext_resource type="Script" uid="uid://be0a4xykohfag" path="res://Scenes/Enemies/FSM/EnemyStateNodeThrow.gd" id="1_prqpa"]
+
+[node name="EnemyStateNodeThrow" type="Node" unique_id=1491141845]
+script = ExtResource("1_prqpa")
+metadata/_custom_type_script = "uid://cwpev47jf7dtm"

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://b5ffpqm7j6bft"]
+
+[ext_resource type="Script" uid="uid://cxudnmak6yodk" path="res://Scenes/Player/Player.gd" id="1_jxqmh"]
+[ext_resource type="AudioStream" uid="uid://bv0sbfn8iiyqi" path="res://Assets/Sounds/SoundEffects/concrete-footsteps-6752.wav" id="2_6kd0a"]
+[ext_resource type="AudioStream" uid="uid://dhnynijj3jblg" path="res://Assets/Sounds/SoundEffects/528732__landing1.wav" id="3_n04s7"]
+[ext_resource type="AudioStream" uid="uid://c7jd82oiu4jvw" path="res://Assets/Sounds/SoundEffects/528732__landing2.wav" id="4_lk2ue"]
+[ext_resource type="AudioStream" uid="uid://ddd8gdrxujwoo" path="res://Assets/Sounds/SoundEffects/528732__landing3.wav" id="5_3c14p"]
+[ext_resource type="AudioStream" uid="uid://cua2u8u30qvsb" path="res://Assets/Sounds/SoundEffects/515623__PlayerHurt2.wav" id="6_cw3qh"]
+[ext_resource type="PackedScene" uid="uid://cwptpjsaldb32" path="res://Scenes/Utils/HitBox/HitBox.tscn" id="7_ykx04"]
+[ext_resource type="PackedScene" uid="uid://chvfebg50ogfu" path="res://Scenes/Weapons/Weapons/Pistol.tscn" id="8_fgc8e"]
+[ext_resource type="PackedScene" uid="uid://dc5kcibm54j0t" path="res://Scenes/Weapons/Weapons/NailGun.tscn" id="9_2c4yn"]
+[ext_resource type="PackedScene" uid="uid://xfnwidq13m1s" path="res://Scenes/Weapons/Weapons/RocketLauncher.tscn" id="10_0ikpt"]
+[ext_resource type="PackedScene" uid="uid://dln53u4l6lg48" path="res://Scenes/Weapons/Weapons/GrenadeLauncher.tscn" id="11_jim63"]
+[ext_resource type="PackedScene" uid="uid://bkfglmhu266a3" path="res://Scenes/Ui/PlayerUi.tscn" id="12_xm23g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t26db"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fk5o5"]
+streams_count = 3
+stream_0/stream = ExtResource("3_n04s7")
+stream_1/stream = ExtResource("4_lk2ue")
+stream_2/stream = ExtResource("5_3c14p")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_825xp"]
+streams_count = 2
+stream_0/stream = ExtResource("6_cw3qh")
+stream_1/stream = ExtResource("6_cw3qh")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i5acl"]
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t26db"]
+albedo_color = Color(0.9019608, 0.21176471, 0.30588236, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_t26db"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1488695217]
+collision_layer = 2
+collision_mask = 33
+script = ExtResource("1_jxqmh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=542395781]
+shape = SubResource("CapsuleShape3D_t26db")
+
+[node name="WalkingSound" type="AudioStreamPlayer3D" parent="." unique_id=739776447]
+stream = ExtResource("2_6kd0a")
+bus = &"SoundEffects"
+
+[node name="LandingSound" type="AudioStreamPlayer3D" parent="." unique_id=1735896475]
+stream = SubResource("AudioStreamRandomizer_fk5o5")
+bus = &"SoundEffects"
+
+[node name="Pains" type="AudioStreamPlayer3D" parent="." unique_id=990601849]
+stream = SubResource("AudioStreamRandomizer_825xp")
+bus = &"SoundEffects"
+
+[node name="HitBox" parent="." unique_id=871606716 instance=ExtResource("7_ykx04")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054563105, 0)
+collision_layer = 16
+shape_resource = SubResource("CapsuleShape3D_i5acl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1251646419]
+visible = false
+material_override = SubResource("StandardMaterial3D_t26db")
+mesh = SubResource("CapsuleMesh_t26db")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1492071286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+current = true
+
+[node name="GunHolder" type="Node3D" parent="Camera" unique_id=86766659]
+
+[node name="Pistol" parent="Camera/GunHolder" unique_id=1471578169 instance=ExtResource("8_fgc8e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.282, -0.288)
+visible = false
+
+[node name="NailGun" parent="Camera/GunHolder" unique_id=1750356176 instance=ExtResource("9_2c4yn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3168779, -0.49027044)
+visible = false
+
+[node name="RocketLauncher" parent="Camera/GunHolder" unique_id=299431068 instance=ExtResource("10_0ikpt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3168779, -0.49027044)
+visible = false
+
+[node name="GrenadeLauncher" parent="Camera/GunHolder" unique_id=950984448 instance=ExtResource("11_jim63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37254357, -0.46631312)
+visible = false
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Camera" unique_id=1188078946]
+light_color = Color(0.972549, 0.92156863, 0.9098039, 1)
+spot_range = 25.0
+spot_angle = 30.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1577934059]
+
+[node name="PlayerUi" parent="UI" unique_id=1079720885 instance=ExtResource("12_xm23g")]
+
+[connection signal="died" from="HitBox" to="." method="_on_hit_box_died"]
+[connection signal="hit" from="HitBox" to="." method="_on_hit_box_hit"]

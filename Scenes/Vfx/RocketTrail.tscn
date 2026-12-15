@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cf3utacaplkfc"]
+
+[ext_resource type="Texture2D" uid="uid://bed4mpd0g3bty" path="res://Assets/Textures/Dot.png" id="1_xivd3"]
+
+[sub_resource type="Curve" id="Curve_65hak"]
+_data = [Vector2(0, 0.73913044), 0.0, 0.0, 0, 0, Vector2(0.7479675, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_xivd3"]
+curve = SubResource("Curve_65hak")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y6lkv"]
+emission_shape_scale = Vector3(0.05, 0.05, 0.05)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0, 1)
+spread = 2.0
+initial_velocity_min = 2.0
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_xivd3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52nj4"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.43529412, 0.21568628, 1)
+albedo_texture = ExtResource("1_xivd3")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_65hak"]
+material = SubResource("StandardMaterial3D_52nj4")
+
+[node name="RocketTrail" type="GPUParticles3D" unique_id=1107073490]
+amount = 64
+lifetime = 0.2
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_y6lkv")
+draw_pass_1 = SubResource("QuadMesh_65hak")

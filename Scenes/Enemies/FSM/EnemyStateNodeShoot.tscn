@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bii0028878iwj"]
+
+[ext_resource type="Script" uid="uid://by1l806ncn4ge" path="res://Scenes/Enemies/FSM/EnemyStateNodeShoot.gd" id="1_6xy0j"]
+
+[node name="EnemyStateNodeShoot" type="Node" unique_id=293822223]
+script = ExtResource("1_6xy0j")
+debounce = 0.05

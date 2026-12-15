@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://qfrcohhput8n"]
+
+[ext_resource type="Script" uid="uid://d1ts5mg8d3x4m" path="res://Scenes/Enemies/FSM/EnemyStateNodeDeath.gd" id="1_mcwne"]
+
+[node name="EnemyStateNodeDeath" type="Node" unique_id=1241544345]
+script = ExtResource("1_mcwne")
+metadata/_custom_type_script = "uid://4tjb0ii8scem"

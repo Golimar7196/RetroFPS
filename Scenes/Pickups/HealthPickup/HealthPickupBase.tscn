@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cjvoxc5jywrnd"]
+
+[ext_resource type="Script" uid="uid://cdiy18eudqu4" path="res://Scenes/Pickups/HealthPickup/HealthPickupBase.gd" id="1_optij"]
+
+[node name="HealthPickupBase" type="Area3D" unique_id=1880760018]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_optij")

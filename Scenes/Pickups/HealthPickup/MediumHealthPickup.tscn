@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dtc5vwk47x6gh"]
+
+[ext_resource type="PackedScene" uid="uid://cjvoxc5jywrnd" path="res://Scenes/Pickups/HealthPickup/HealthPickupBase.tscn" id="1_twtps"]
+[ext_resource type="Texture2D" uid="uid://b2m77v55u1bvk" path="res://Assets/Textures/Health.png" id="2_afh3y"]
+[ext_resource type="Shader" uid="uid://bfxe205u7jo4w" path="res://Scenes/Pickups/HealthPickup/MedHealthPckupShader.tres" id="3_qosgr"]
+[ext_resource type="Texture2D" uid="uid://bed4mpd0g3bty" path="res://Assets/Textures/Dot.png" id="4_gehy4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qosgr"]
+radius = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kva35"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.77, 2.307, 2.307, 1)
+albedo_texture = ExtResource("2_afh3y")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_gehy4"]
+material = SubResource("StandardMaterial3D_kva35")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7tkot"]
+render_priority = 0
+shader = ExtResource("3_qosgr")
+shader_parameter/Color = Color(0, 0.3647059, 0.40392157, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dj1a3"]
+
+[sub_resource type="Curve" id="Curve_gehy4"]
+_limits = [-2.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5869565), 0.0, 0.0, 0, 0, Vector2(0.35501355, 0.89130425), 0.0, 0.0, 0, 0, Vector2(1, 0.56521726), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_gehy4"]
+curve = SubResource("Curve_gehy4")
+
+[sub_resource type="Curve" id="Curve_dj1a3"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25474256, 1), 0.0, 0.0, 0, 0, Vector2(0.7533876, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_b1qii"]
+curve = SubResource("Curve_dj1a3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gehy4"]
+emission_shape_scale = Vector3(0.6, 0.6, 0.6)
+emission_shape = 2
+emission_sphere_radius = 1.0
+orbit_velocity_min = 0.050000098
+orbit_velocity_max = 0.1000001
+orbit_velocity_curve = SubResource("CurveTexture_gehy4")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_b1qii")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gehy4"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.77, 2.307, 2.307, 1)
+albedo_texture = ExtResource("4_gehy4")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_qosgr"]
+material = SubResource("StandardMaterial3D_gehy4")
+size = Vector2(0.3, 0.3)
+
+[node name="MediumHealthPickup" unique_id=1880760018 instance=ExtResource("1_twtps")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0" unique_id=1528235954]
+visible = false
+shape = SubResource("SphereShape3D_qosgr")
+
+[node name="CrossMesh" type="MeshInstance3D" parent="." index="1" unique_id=1067986658]
+mesh = SubResource("QuadMesh_gehy4")
+
+[node name="SkinMesh" type="MeshInstance3D" parent="." index="2" unique_id=520751465]
+material_override = SubResource("ShaderMaterial_7tkot")
+mesh = SubResource("SphereMesh_dj1a3")
+
+[node name="Sparks" type="GPUParticles3D" parent="." index="3" unique_id=626325409]
+amount = 64
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_gehy4")
+draw_pass_1 = SubResource("QuadMesh_qosgr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

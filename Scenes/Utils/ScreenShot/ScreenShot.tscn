@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dn4dq4s0cep0x"]
+
+[ext_resource type="Script" uid="uid://5s02g0116nni" path="res://Scenes/Utils/ScreenShot/ScreenShot.gd" id="1_dopau"]
+
+[node name="ScreenShot" type="Node3D" unique_id=1007480530]
+script = ExtResource("1_dopau")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1079852137]
+
+[node name="StatsLabel" type="Label" parent="CanvasLayer" unique_id=1789300591]
+anchors_preset = -1
+anchor_left = -0.0125
+anchor_right = -0.0125
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 24
+metadata/_edit_use_anchors_ = true
+
+[node name="Timer" type="Timer" parent="." unique_id=1121491229]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

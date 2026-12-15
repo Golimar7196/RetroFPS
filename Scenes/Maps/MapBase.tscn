@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bpy2wucefwgmc"]
+
+[ext_resource type="Texture2D" uid="uid://deoyb4vslbl7i" path="res://Assets/Images/mud_road_puresky_2k.hdr" id="1_8t71h"]
+[ext_resource type="PackedScene" uid="uid://b5ffpqm7j6bft" path="res://Scenes/Player/Player.tscn" id="2_s80ww"]
+[ext_resource type="PackedScene" uid="uid://c2vxr03dkocn0" path="res://Scenes/PoolContainer/PoolContainer.tscn" id="3_kbsj2"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_4vvkg"]
+panorama = ExtResource("1_8t71h")
+energy_multiplier = 0.15
+
+[sub_resource type="Sky" id="Sky_yojo5"]
+sky_material = SubResource("PanoramaSkyMaterial_4vvkg")
+
+[sub_resource type="Environment" id="Environment_s80ww"]
+background_mode = 2
+sky = SubResource("Sky_yojo5")
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_ri1ak"]
+
+[node name="MapBase" type="Node" unique_id=1578751720]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=386417459]
+environment = SubResource("Environment_s80ww")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1302576018]
+transform = Transform3D(-0.57357645, -0.819152, -3.580627e-08, 0, -4.371139e-08, 1, -0.819152, 0.57357645, 2.5071824e-08, 0, 0, 0)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1979257893]
+navigation_mesh = SubResource("NavigationMesh_ri1ak")
+
+[node name="Player" parent="." unique_id=1488695217 instance=ExtResource("2_s80ww")]
+
+[node name="PoolContainer" parent="." unique_id=465118567 instance=ExtResource("3_kbsj2")]

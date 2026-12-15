@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://2t87qr2q4l7q"]
+
+[ext_resource type="Shader" uid="uid://dgp1yfmkqkm8l" path="res://Scenes/Shaders/PS1PostProcess.gdshader" id="1_5gegr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ri1ak"]
+shader = ExtResource("1_5gegr")
+
+[node name="PS1PostProcess" type="CanvasLayer" unique_id=2068425413]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1567278555]
+material = SubResource("ShaderMaterial_ri1ak")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

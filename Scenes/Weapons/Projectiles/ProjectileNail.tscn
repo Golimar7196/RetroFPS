@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cv43lb8mvki4s"]
+
+[ext_resource type="PackedScene" uid="uid://47l6f4a6nsrt" path="res://Scenes/Weapons/Projectiles/ProjectileBase.tscn" id="1_pqqi3"]
+[ext_resource type="AudioStream" uid="uid://degbrrdf54hrr" path="res://Assets/Sounds/SoundEffects/708156__nail_impact_1.wav" id="2_uhrji"]
+[ext_resource type="AudioStream" uid="uid://drx2tojxirv8e" path="res://Assets/Sounds/SoundEffects/708156__nail_impact_2.wav" id="3_e0gdi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7alwd"]
+radius = 0.08
+height = 0.17500001
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pqqi3"]
+streams_count = 2
+stream_0/stream = ExtResource("2_uhrji")
+stream_1/stream = ExtResource("3_e0gdi")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2mp6"]
+albedo_color = Color(0.9088109, 0.9088109, 0.9088109, 1)
+metallic = 1.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_ri1ak"]
+size = Vector3(0.08, 0.14, 0.08)
+
+[node name="ProjectileNail" unique_id=1825635772 instance=ExtResource("1_pqqi3")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1268462434]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -5.4639204e-10, 0.0026123486)
+shape = SubResource("CapsuleShape3D_7alwd")
+
+[node name="LifeTimer" parent="." index="1" unique_id=1964628121]
+life_time = 5.0
+
+[node name="HitSound" parent="." index="2" unique_id=1049672810]
+stream = SubResource("AudioStreamRandomizer_pqqi3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="3" unique_id=767431989]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_d2mp6")
+mesh = SubResource("PrismMesh_ri1ak")

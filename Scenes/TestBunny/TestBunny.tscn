@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b010rt7p4lahu"]
+
+[ext_resource type="PackedScene" uid="uid://cwptpjsaldb32" path="res://Scenes/Utils/HitBox/HitBox.tscn" id="1_82vmg"]
+[ext_resource type="Script" uid="uid://3t5u1x8h8hla" path="res://Scenes/TestBunny/TestBunny.gd" id="1_uc7p6"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q4ifq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqgc3"]
+
+[node name="TestBunny" type="Node3D" unique_id=454554717 groups=["Enemy"]]
+script = ExtResource("1_uc7p6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=755096270]
+mesh = SubResource("CapsuleMesh_q4ifq")
+
+[node name="HitBox" parent="." unique_id=832949004 instance=ExtResource("1_82vmg")]
+collision_layer = 64
+shape_resource = SubResource("CapsuleShape3D_kqgc3")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1184551184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3000001, 0)
+billboard = 1
+text = "1535645"
+font_size = 64
+
+[connection signal="died" from="HitBox" to="." method="_on_hit_box_died"]
+[connection signal="hit" from="HitBox" to="." method="_on_hit_box_hit"]

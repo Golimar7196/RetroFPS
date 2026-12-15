@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0yhpersup8xt"]
+
+[ext_resource type="Script" uid="uid://cwpev47jf7dtm" path="res://Scenes/Enemies/FSM/EnemyStateNodeAttackBase.gd" id="1_540xi"]
+
+[node name="EnemyStateNodeAttackBase" type="Node" unique_id=1450664501]
+script = ExtResource("1_540xi")

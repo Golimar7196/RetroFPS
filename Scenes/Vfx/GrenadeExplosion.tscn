@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bn53tms5hnajl"]
+
+[ext_resource type="Script" uid="uid://eqxt8ab1d6ts" path="res://Scenes/Vfx/GrenadeExplosion.gd" id="1_hksfn"]
+[ext_resource type="Shader" uid="uid://c8pktkn1rkwy4" path="res://Scenes/Shaders/GrenadeShader.tres" id="1_yi1x8"]
+[ext_resource type="AudioStream" uid="uid://q762q1wwv2r2" path="res://Assets/Sounds/SoundEffects/GrenadeLand.wav" id="2_hksfn"]
+
+[sub_resource type="Gradient" id="Gradient_aqj26"]
+offsets = PackedFloat32Array(0.08128079, 0.19458129, 0.3226601)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7alwd"]
+gradient = SubResource("Gradient_aqj26")
+
+[sub_resource type="Curve" id="Curve_ubmht"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="CurveTexture" id="CurveTexture_kva35"]
+curve = SubResource("Curve_ubmht")
+
+[sub_resource type="Curve" id="Curve_5ccdd"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5652175), 0.0, 0.0, 0, 0, Vector2(0.25745258, 1), 0.0, 0.0, 0, 0, Vector2(0.7398374, 4), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_d2mp6"]
+curve = SubResource("Curve_5ccdd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ri1ak"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+orbit_velocity_min = 1.0000001
+orbit_velocity_max = 2.0000002
+radial_velocity_min = 1.9999776
+radial_velocity_max = 3.9999776
+gravity = Vector3(0, 1, 0)
+radial_accel_min = 4.9999976
+radial_accel_max = 7.9999976
+radial_accel_curve = SubResource("CurveTexture_kva35")
+scale_min = 0.39999998
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_d2mp6")
+color = Color(2.195, 0.995, 0, 1)
+color_ramp = SubResource("GradientTexture1D_7alwd")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sy4lm"]
+render_priority = 0
+shader = ExtResource("1_yi1x8")
+
+[sub_resource type="SphereMesh" id="SphereMesh_4kp07"]
+material = SubResource("ShaderMaterial_sy4lm")
+radial_segments = 12
+rings = 6
+
+[node name="GrenadeExplosion" type="Node3D" unique_id=1518578688]
+script = ExtResource("1_hksfn")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1560015001]
+emitting = false
+amount = 32
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.79
+randomness = 0.2
+process_material = SubResource("ParticleProcessMaterial_ri1ak")
+draw_pass_1 = SubResource("SphereMesh_4kp07")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="." unique_id=1960202018]
+stream = ExtResource("2_hksfn")

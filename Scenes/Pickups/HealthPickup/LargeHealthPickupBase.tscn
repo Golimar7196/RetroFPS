@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://belf4tptt4ubi"]
+
+[ext_resource type="PackedScene" uid="uid://cjvoxc5jywrnd" path="res://Scenes/Pickups/HealthPickup/HealthPickupBase.tscn" id="1_frqtp"]
+[ext_resource type="Texture2D" uid="uid://b2m77v55u1bvk" path="res://Assets/Textures/Health.png" id="2_y0xpk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_l2es4"]
+radius = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_myu2h"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.77, 2.307, 2.307, 1)
+albedo_texture = ExtResource("2_y0xpk")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_rewlk"]
+material = SubResource("StandardMaterial3D_myu2h")
+
+[sub_resource type="SphereMesh" id="SphereMesh_vbxo7"]
+
+[node name="LargeHealthPickup" unique_id=1880760018 instance=ExtResource("1_frqtp")]
+bonus = 50
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0" unique_id=811251797]
+shape = SubResource("SphereShape3D_l2es4")
+
+[node name="CrossMesh" type="MeshInstance3D" parent="." index="1" unique_id=2045956166]
+mesh = SubResource("QuadMesh_rewlk")
+
+[node name="SkinMesh" type="MeshInstance3D" parent="." index="2" unique_id=2051444393]
+visible = false
+mesh = SubResource("SphereMesh_vbxo7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

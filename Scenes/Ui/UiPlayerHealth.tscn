@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dsu86fk4lxtu3"]
+
+[ext_resource type="Texture2D" uid="uid://dnqxan1okctdp" path="res://Assets/Images/QuakeGuy/QuakeGuy64Face.png" id="1_73yhv"]
+[ext_resource type="Script" uid="uid://ccr5i7sknaf2w" path="res://Scenes/Ui/UiPlayerHealth.gd" id="1_jdsxl"]
+[ext_resource type="LabelSettings" uid="uid://dc0qbjbt85100" path="res://Resources/TextLabel.tres" id="2_jdsxl"]
+
+[node name="UiPlayerHealth" type="VBoxContainer" unique_id=405838520]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+script = ExtResource("1_jdsxl")
+
+[node name="Image" type="TextureRect" parent="." unique_id=1163953906]
+layout_mode = 2
+texture = ExtResource("1_73yhv")
+stretch_mode = 4
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1030104857]
+layout_mode = 2
+text = "100"
+label_settings = ExtResource("2_jdsxl")
+horizontal_alignment = 1
+vertical_alignment = 1

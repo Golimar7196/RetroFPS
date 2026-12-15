@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://47l6f4a6nsrt"]
+
+[ext_resource type="PackedScene" uid="uid://boa54oduajqw8" path="res://Scenes/Utils/LifeTimer/LifeTimer.tscn" id="1_54xn6"]
+[ext_resource type="Script" uid="uid://uo8bxv1jundt" path="res://Scenes/Weapons/Projectiles/ProjectileBase.gd" id="1_l6njx"]
+
+[node name="ProjectileBase" type="Area3D" unique_id=1825635772]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_l6njx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1268462434]
+
+[node name="LifeTimer" parent="." unique_id=1964628121 instance=ExtResource("1_54xn6")]
+life_time = 10.0
+
+[node name="HitSound" type="AudioStreamPlayer3D" parent="." unique_id=1049672810]
+unit_size = 40.0
+bus = &"SoundEffects"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
