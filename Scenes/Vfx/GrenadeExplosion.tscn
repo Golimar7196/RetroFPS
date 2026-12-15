@@ -69,3 +69,6 @@ draw_pass_1 = SubResource("SphereMesh_4kp07")
 
 [node name="Sound" type="AudioStreamPlayer3D" parent="." unique_id=1960202018]
 stream = ExtResource("2_hksfn")
+
+[connection signal="finished" from="GPUParticles3D" to="." method="_on_gpu_particles_3d_finished"]
+[connection signal="finished" from="Sound" to="." method="_on_sound_finished"]

@@ -1,0 +1,145 @@
+# RetroFPS architecture
+
+Describes the codebase as of December 2026 (Godot 4.7.2). Update this file when the architecture changes.
+
+## Overview
+
+| System | Location | Pattern |
+|---|---|---|
+| Global events | `Globals/SignalHub.gd` (autoload) | Event bus |
+| Effect pooling | `Globals/ObjectPool.gd` (autoload) + `Classes/ScenePool.gd` | Object pool, duck-typed contract |
+| Enemy AI | `Scenes/Enemies/` + `Scenes/Enemies/FSM/` | Node-based finite state machine |
+| Weapons | `Scenes/Weapons/` | Strategy pattern (`FireBehaviour` resources) |
+| Damage | `Scenes/Utils/HitBox/` | Component (`HitBox` Area3D) |
+| Shared helpers | `Classes/GameUtils.gd` | Static utilities and shared enums |
+
+Autoload order (`project.godot`): `SignalHub`, then `ObjectPool`.
+
+## SignalHub: global event bus
+
+`SignalHub` is an autoload that holds only signals, plus one `emit_on_<name>()` wrapper per signal.
+
+- **Emitters** call the wrapper, e.g. `SignalHub.emit_on_ammo_updated(weapon_type, ammo)`. Don't call
+  `SignalHub.on_x.emit()` directly.
+- **Listeners** connect in `_enter_tree()` or `_ready()`, e.g. `SignalHub.on_ammo_updated.connect(on_ammo_updated)`.
+- Signal names follow the form `on_<event>`, and wrappers follow `emit_on_<event>`.
+
+| Signal | Emitted by | Listened to by |
+|---|---|---|
+| `on_ammo_updated(wt, amount)` | `WeaponBase` | `UiAmmoStatus` |
+| `on_play_sound(key: GameUtils.SoundType)` | `AmmoBox`, `WeaponBox`, `Player` | `PoolContainer` (plays it) |
+| `on_play_music(key)` | (none yet) | (none yet) |
+| `on_player_health_changed(health)` | `Player` | `UiPlayerHealth`, `HealthPickUpBase` |
+| `on_player_health_bonus(amount)` | `HealthPickUpBase` | `Player` |
+| `on_player_shot(dmg, accuracy)` | `EnemyBase.shoot_at_player()` | `Player` (rolls `accuracy`, then damages its HitBox) |
+| `on_hitscan_hit` | `HitscanFire` | `PlayerUi` (hit-marker particles) |
+| `on_rune_collected` | `KeyBase` | `LevelEnd` (unlocks the exit) |
+
+**Adding an event:** declare `signal on_<event>(typed args)` and add a matching `emit_on_<event>()` wrapper in
+`SignalHub.gd`. Use SignalHub for events that cross scene boundaries. Within a single scene, use ordinary node
+signals (e.g. `HitBox.hit` and `HitBox.died`).
+
+## ObjectPool and ScenePool: reusable effects
+
+- `GameUtils.PoolObjectNames` enumerates pooled scenes (`None`, `GrenadeExplosion`, `RocketImpact`).
+- `ObjectPool` (autoload) preloads each pooled scene and holds a `Dictionary[GameUtils.PoolObjectNames, ScenePool]`.
+- `PoolContainer` (a `Node3D` instanced in each level) calls `ObjectPool.init_pools(self)` one frame after `_ready`.
+  The pooled instances become its children. It also plays SignalHub sounds.
+- Callers request an effect with `ObjectPool.activate(GameUtils.PoolObjectNames.X, position)`. `ProjectileBase`
+  and `ThrowableBase` do this via their `impact_pool_object` export, guarded by `GameUtils.ValidPoolObject()`.
+- `ScenePool` pre-instantiates N copies and activates the first idle one. If none is idle, it grows the pool.
+
+**Pooled-scene contract (duck-typed, checked with `has_method`):**
+- `pool_is_ready() -> bool`: true when the instance is idle.
+- `pool_activate(p_pos: Vector3) -> void`: show, position, restart effects, and mark the instance busy.
+- The instance hides itself and marks itself idle when its particles or sound finish. See `GrenadeExplosion.gd` and
+  `RocketImpact.gd`.
+
+**Adding a pooled effect:** implement the contract, add a value to `PoolObjectNames`, preload the scene in
+`ObjectPool.gd`, and register it in `init_pools()` with an initial size.
+
+## Enemy state machine
+
+```
+EnemyBase.tscn (CharacterBody3D, EnemyBase.gd)
+├── NodeStateMachine        ← drives the states; EnemyBase._physics_process calls state_machine.update(delta)
+│   ├── EnemyStateNodeIdle
+│   ├── EnemyStateNodeWalking
+│   ├── EnemyStateNodeHurt
+│   ├── EnemyStateNodeDeath
+│   └── EnemyStateNodeShoot / Melee / Throw   (subclasses of EnemyStateNodeAttackBase)
+├── AnimationTree           ← states drive tree_sm / tree_sm_attack playback ("Idle", "Walking", "Attack", …)
+├── NavAgent, PlayerDetect (RayCast3D), HitBox, PlayerRef, GruntTimer, SoundEffects, ThrowPoint, …
+```
+
+- Concrete enemies (`Grunt`, `Knight`, `Mutant`, `Zombie`) are **inherited scenes** of `EnemyBase.tscn`. They
+  differ in exports (speed, damage, sounds, `fire_behaviour`) and in which attack states they include.
+- `NodeStateMachine` registers every child `EnemyStateNode` by node name, injects itself through `set_machine()`,
+  and enters `initial_state_path` deferred. It forwards `enemy_hit`, `enemy_died` and
+  `AnimationTree.animation_finished` to the current state. Entering the death state locks the machine.
+- **State API** (`EnemyStateNode`): `enter_state()`, `update_state(delta)`, `exit_state()`,
+  `on_enemy_hit(accumulated_damage)` and `animation_finished(anim_name)`. A state has `_sm`, `_enemy` and
+  `_elapsed_time`.
+- **Transitions** are `@export var to_x: NodePath` on each state, configured in the scene, and taken with
+  `transition_to_path(to_x)`. States never hard-code sibling names.
+- `EnemyStateNodeAttackBase` is a template method: it plays the attack animation through
+  `_enter_attack_animation()`, calls `_do_action()` once after `debounce` seconds, and returns to `to_walk` when the
+  animation finishes.
+- `EnemyBase` owns the capabilities the states call (`player_detected()`, `can_melee()`, `set_target_to_player()`,
+  `shoot_at_player()`, `throw_at_player()`, the sound helpers and `disable_all()`). States decide **when**, and
+  EnemyBase decides **how**.
+
+**Adding a state:** subclass `EnemyStateNode` (or `EnemyStateNodeAttackBase` for attacks), give it `class_name`,
+add exported NodePaths for its exits, then add the node under `NodeStateMachine` in the enemy scene and wire the
+paths in the editor.
+
+## Weapons: strategy pattern
+
+- `WeaponBase` (Node3D scene) handles the shared behaviour: ammo, fire-rate limiting, swap animation, sounds,
+  muzzle flash and the ammo signals. It doesn't know **how** a shot works.
+- `@export var fire_behaviour: FireBehaviour` holds the strategy. It's a `Resource` subclass, stored as a
+  sub-resource in each weapon scene:
+  - `HitscanFire` raycasts from the muzzle and damages a `HitBox`.
+  - `ProjectileFire` instantiates a `ProjectileBase` scene (nail, rocket) and adds it to the current scene.
+  - `ThrowableFire` instantiates a `ThrowableBase` (a grenade, which is a RigidBody3D).
+- `FireBehaviour.fire(parent: Node3D, muzzle_transform: Transform3D)` is the only entry point. Enemies reuse the
+  same resources: `EnemyBase.fire_behaviour` with `ThrowableFire` powers the Throw state.
+- `WeaponBase.WeaponType` (`Grenade`, `Pistol`, `RocketLauncher`, `NailGun`) is shared by `Player`, `AmmoBox`,
+  `WeaponBox` and `UiAmmoStatus`.
+- Concrete weapons (`Pistol`, `NailGun`, `RocketLauncher`, `GrenadeLauncher`) are inherited scenes of
+  `WeaponBase.tscn`. The player holds all four under `Camera/GunHolder` and unlocks them by `WeaponType`.
+
+**Adding a fire mode:** subclass `FireBehaviour` with `class_name` and override `fire()`. Don't add
+weapon-specific branches to `WeaponBase`.
+
+## Damage, player and pickups
+
+- `HitBox` (`@tool` Area3D component) holds health, emits `hit(damage_taken)` and `died`, and exposes
+  `take_hit()`, `give_bonus()`, `get_health()` and `is_full_health()`. Anything damageable gets a HitBox child.
+- `Player` (CharacterBody3D, group `"Player"`) handles movement, mouse look, weapon inventory and sounds.
+- `PlayerRef` is a helper node that finds the player through the group and exposes its position. Enemies use it.
+- Pickups are `Area3D` scenes that check `body is Player`: `AmmoBox`, `WeaponBox`, `HealthPickUpBase` (with
+  medium and large inherited scenes) and `KeyBase` (the rune).
+- `GameUtils` holds shared enums (`SoundType`, `MusicType`, `PoolObjectNames`) and static helpers
+  (`toggle_area3d`, `vanish_rigidbody`, `randomize_timer`).
+
+## Design principles to preserve
+
+1. Cross-scene communication goes through **SignalHub**. Don't add direct references between unrelated scenes.
+2. **Composition over inheritance for behaviour**: use strategies (`FireBehaviour`) and components (`HitBox`,
+   `PlayerRef`).
+3. **Inherited scenes for variants**: new enemies, weapons and pickups extend a base scene rather than copying it.
+4. **Data in exports and resources**: tune values in the inspector rather than with constants in code.
+5. **Pool frequently spawned effects** through `ObjectPool`.
+6. Each feature folder holds its scene and script together.
+
+## Known issues (not yet fixed)
+
+- `Classes/ScenePool.gd`: `push_error("No %s on $s", METHOD_IS_READY, ns.name)` is malformed (`$s` and argument
+  passing), so the error text is wrong.
+- `HitBox.give_bonus()`: `min(_current_health, _current_health, max_health)` repeats an argument. It's harmless,
+  but untidy.
+- Indentation is mixed: 14 scripts use spaces (`Scenes/Enemies/FSM/*`, `Weapons/Behaviours/*` and others), and the
+  rest use tabs.
+- Leftover debug code: `print()` calls in the enemy states and throwables, and a debug `Label` updated every physics
+  frame in `EnemyBase`.

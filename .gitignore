@@ -23,3 +23,7 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# Claude Code – personal, machine-specific files (never commit)
+.claude/settings.local.json
+CLAUDE.local.md

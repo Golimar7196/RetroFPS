@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://b5ffpqm7j6bft" path="res://Scenes/Player/Player.tscn" id="4_mosbd"]
 [ext_resource type="PackedScene" uid="uid://dn4dq4s0cep0x" path="res://Scenes/Utils/ScreenShot/ScreenShot.tscn" id="4_sw2t2"]
 [ext_resource type="PackedScene" uid="uid://c2vxr03dkocn0" path="res://Scenes/PoolContainer/PoolContainer.tscn" id="5_mosbd"]
-[ext_resource type="PackedScene" uid="uid://buvqij7sj1w58" path="res://Scenes/Enemies/Grunt.tscn" id="7_oy1ta"]
 [ext_resource type="PackedScene" uid="uid://cmjwymf4dp410" path="res://Scenes/Pickups/WeaponBox/WeaponBox.tscn" id="9_eomkp"]
 [ext_resource type="AudioStream" uid="uid://nyj6a06vve2t" path="res://Assets/Sounds/Music/Quake Parallel Dimensions.ogg" id="10_7tkot"]
 [ext_resource type="PackedScene" uid="uid://pdeekl6usl7d" path="res://Scenes/Pickups/AmmoBox/AmmoBox.tscn" id="10_oy1ta"]
@@ -13,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://belf4tptt4ubi" path="res://Scenes/Pickups/HealthPickup/LargeHealthPickupBase.tscn" id="12_f4uot"]
 [ext_resource type="PackedScene" uid="uid://bclpnrwjiwnf4" path="res://Scenes/Pickups/Keys/KeyBase.tscn" id="12_pvthi"]
 [ext_resource type="PackedScene" uid="uid://c0qcrq4ggrdxj" path="res://Scenes/LevelEnd/LevelEnd.tscn" id="13_pvthi"]
+[ext_resource type="PackedScene" uid="uid://c3jdxxsuebmel" path="res://Scenes/Enemies/Mutant.tscn" id="14_8y3jd"]
 [ext_resource type="PackedScene" uid="uid://bxp1731d5wd7x" path="res://Scenes/MovingPlatforms/MovingPlatformBase.tscn" id="14_gkakl"]
 
 [sub_resource type="GDScript" id="GDScript_4jm8s"]
@@ -303,5 +303,5 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12, 
 top_y = 4.15
 bottom_y = 0.15
 
-[node name="Grunt" parent="." unique_id=801783387 instance=ExtResource("7_oy1ta")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, -7)
+[node name="Mutant" parent="." unique_id=801783387 instance=ExtResource("14_8y3jd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, -5)

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "plan",
+    "disableAutoMode": "disable",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "PowerShell(git status*)",
+      "PowerShell(git diff*)",
+      "PowerShell(git log*)",
+      "PowerShell(git show*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File .claude/tools/validate.ps1*)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File .claude/tools/validate.ps1*)",
+      "WebFetch(domain:docs.godotengine.org)"
+    ],
+    "ask": [
+      "Edit(./project.godot)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git stash*)",
+      "Bash(git checkout*)",
+      "Bash(git switch*)",
+      "Bash(git merge*)",
+      "PowerShell(git add*)",
+      "PowerShell(git commit*)",
+      "PowerShell(git stash*)",
+      "PowerShell(git checkout*)",
+      "PowerShell(git switch*)",
+      "PowerShell(git merge*)"
+    ],
+    "deny": [
+      "Edit(./.godot/**)",
+      "Edit(./.git/**)",
+      "Edit(**/*.import)",
+      "Edit(**/*.uid)",
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(git checkout -- *)",
+      "Bash(git restore*)",
+      "Bash(git rebase*)",
+      "Bash(git commit --amend*)",
+      "Bash(git branch -D*)",
+      "Bash(git filter-branch*)",
+      "Bash(git update-ref*)",
+      "PowerShell(git push*)",
+      "PowerShell(git reset --hard*)",
+      "PowerShell(git clean*)",
+      "PowerShell(git checkout -- *)",
+      "PowerShell(git restore*)",
+      "PowerShell(git rebase*)",
+      "PowerShell(git commit --amend*)",
+      "PowerShell(git branch -D*)",
+      "PowerShell(git filter-branch*)",
+      "PowerShell(git update-ref*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/validate-on-edit.ps1"
+            ],
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

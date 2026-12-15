@@ -143,7 +143,9 @@ func disable_all() -> void:
 	for c in get_children():
 		if c == visuals: continue
 		remove_child(c)
-	melee_area.queue_free()
+		c.queue_free()
+	if melee_area:
+		melee_area.queue_free()
 
 func _on_hit_box_died() -> void:
 	#print("DIED")
