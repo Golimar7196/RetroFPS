@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_6obop"]
 [ext_resource type="Resource" uid="uid://crgpdahjaj" path="res://addons/func_godot/fgd/func_godot_fgd.tres" id="1_w3tja"]
+[ext_resource type="Resource" uid="uid://b6pvw01y8664m" path="res://trenchbroom/fgd/solid/func_moving_platform.tres" id="2_kwi2w"]
 
 [resource]
 script = ExtResource("1_6obop")
 fgd_name = "RetroFPS"
 base_fgd_files = Array[Resource]([ExtResource("1_w3tja")])
+entity_definitions = Array[Resource]([ExtResource("2_kwi2w")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

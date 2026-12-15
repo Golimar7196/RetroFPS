@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://b6pvw01y8664m"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_kbho3"]
+[ext_resource type="Script" uid="uid://bvpup8te6d0t2" path="res://Scenes/MovingPlatforms/MovingPlatform.gd" id="2_adkcc"]
+
+[resource]
+script = ExtResource("1_kbho3")
+script_class = ExtResource("2_adkcc")
+classname = "func_movingPlatform"
+class_properties = Dictionary[String, Variant]({
+"move_direction": Vector3(0, 1, 0),
+"move_distance": 2.0,
+"move_time": 2.0
+})
+node_class = "AnimatableBody3D"
+metadata/_custom_type_script = "uid://5cow84q03m6a"
