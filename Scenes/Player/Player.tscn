@@ -59,41 +59,63 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054563105, 0)
 collision_layer = 16
 shape_resource = SubResource("CapsuleShape3D_i5acl")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1251646419]
-visible = false
-material_override = SubResource("StandardMaterial3D_t26db")
-mesh = SubResource("CapsuleMesh_t26db")
+[node name="UI" type="CanvasLayer" parent="." unique_id=1577934059]
 
-[node name="Camera" type="Camera3D" parent="." unique_id=1492071286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+[node name="PlayerUi" parent="UI" unique_id=1079720885 instance=ExtResource("12_xm23g")]
+
+[node name="Head" type="Node3D" parent="." unique_id=397298054]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78999996, 0)
+
+[node name="CameraSmooth" type="Node3D" parent="Head" unique_id=1337138508]
+unique_name_in_owner = true
+
+[node name="Camera" type="Camera3D" parent="Head/CameraSmooth" unique_id=1492071286]
+unique_name_in_owner = true
+cull_mask = 1048573
 current = true
 
-[node name="GunHolder" type="Node3D" parent="Camera" unique_id=86766659]
+[node name="GunHolder" type="Node3D" parent="Head/CameraSmooth/Camera" unique_id=86766659]
 
-[node name="Pistol" parent="Camera/GunHolder" unique_id=1471578169 instance=ExtResource("8_fgc8e")]
+[node name="Pistol" parent="Head/CameraSmooth/Camera/GunHolder" unique_id=1471578169 instance=ExtResource("8_fgc8e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.282, -0.288)
 visible = false
 
-[node name="NailGun" parent="Camera/GunHolder" unique_id=1750356176 instance=ExtResource("9_2c4yn")]
+[node name="NailGun" parent="Head/CameraSmooth/Camera/GunHolder" unique_id=1750356176 instance=ExtResource("9_2c4yn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3168779, -0.49027044)
 visible = false
 
-[node name="RocketLauncher" parent="Camera/GunHolder" unique_id=299431068 instance=ExtResource("10_0ikpt")]
+[node name="RocketLauncher" parent="Head/CameraSmooth/Camera/GunHolder" unique_id=299431068 instance=ExtResource("10_0ikpt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3168779, -0.49027044)
 visible = false
 
-[node name="GrenadeLauncher" parent="Camera/GunHolder" unique_id=950984448 instance=ExtResource("11_jim63")]
+[node name="GrenadeLauncher" parent="Head/CameraSmooth/Camera/GunHolder" unique_id=950984448 instance=ExtResource("11_jim63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37254357, -0.46631312)
 visible = false
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Camera" unique_id=1188078946]
+[node name="SpotLight3D" type="SpotLight3D" parent="Head/CameraSmooth/Camera" unique_id=1188078946]
+visible = false
 light_color = Color(0.972549, 0.92156863, 0.9098039, 1)
 spot_range = 25.0
 spot_angle = 30.0
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1577934059]
+[node name="WorldModel" type="Node3D" parent="." unique_id=947392268]
+unique_name_in_owner = true
 
-[node name="PlayerUi" parent="UI" unique_id=1079720885 instance=ExtResource("12_xm23g")]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldModel" unique_id=1251646419]
+material_override = SubResource("StandardMaterial3D_t26db")
+mesh = SubResource("CapsuleMesh_t26db")
+skeleton = NodePath("../..")
+
+[node name="StairsAheadRay" type="RayCast3D" parent="." unique_id=199029353]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.9)
+target_position = Vector3(0, -0.6, 0)
+
+[node name="StairsBelowRay" type="RayCast3D" parent="." unique_id=1890660286]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+target_position = Vector3(0, -0.75, 0)
 
 [connection signal="died" from="HitBox" to="." method="_on_hit_box_died"]
 [connection signal="hit" from="HitBox" to="." method="_on_hit_box_hit"]

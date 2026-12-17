@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bclpnrwjiwnf4" path="res://Scenes/Pickups/Keys/KeyBase.tscn" id="12_pvthi"]
 [ext_resource type="PackedScene" uid="uid://bygdyv5jh6gow" path="res://Scenes/Enemies/GruntSprite.tscn" id="13_gkakl"]
 [ext_resource type="PackedScene" uid="uid://c0qcrq4ggrdxj" path="res://Scenes/LevelEnd/LevelEnd.tscn" id="13_pvthi"]
+[ext_resource type="PackedScene" uid="uid://bak8ltrhbmlv5" path="res://Scenes/Utils/CSG/CSGStairMaker3D.tscn" id="14_8y3jd"]
 [ext_resource type="PackedScene" uid="uid://bxp1731d5wd7x" path="res://Scenes/MovingPlatforms/MovingPlatformBase.tscn" id="14_gkakl"]
 
 [sub_resource type="GDScript" id="GDScript_4jm8s"]
@@ -229,7 +230,7 @@ shape = SubResource("ConvexPolygonShape3D_mosbd")
 [node name="PoolContainer" parent="." unique_id=465118567 instance=ExtResource("5_mosbd")]
 
 [node name="Player" parent="." unique_id=1488695217 instance=ExtResource("4_mosbd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.1, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5.1, 31)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=1535251456]
 bus = &"Ambience"
@@ -304,5 +305,17 @@ bottom_y = 0.15
 
 [node name="GruntSprite" parent="." unique_id=801783387 instance=ExtResource("13_gkakl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.100000024, -6)
+
+[node name="CSGStairMaker3D" parent="." unique_id=1319925224 instance=ExtResource("14_8y3jd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1.5999999, 27.5)
+use_collision = true
+size = Vector3(4, 3, 3)
+num_stairs = 11
+
+[node name="CSGStairMaker3D2" parent="." unique_id=1615320345 instance=ExtResource("14_8y3jd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.0000005, 8.6, 37)
+use_collision = true
+size = Vector3(23, 17, 5)
+num_stairs = 45
 
 [editable path="Pickups/HealthPickups/MediumHealthPickupSprite2"]
