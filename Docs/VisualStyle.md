@@ -284,6 +284,12 @@ Future production artwork follows the density classes.
 |---|---|---|---|---|
 | `trenchbroom/sprites/HealthTest.png` (51 × 38) | `MediumHealthPickupSprite.tscn` | 0.03125 | 1.59 × 1.19 m | Pickups: 0.80 × 0.59 m |
 | `trenchbroom/sprites/Explosion01–14.png` (128 × 128) | `RocketImpactSprite.tscn` | 0.03125 | 4.0 m | Effects: 3.0 m |
+| Freedoom POSS frames, packed to a 96 × 64 canvas (figure about 57 px) | `FreedoomZombie.tscn` | 0.03125 | Figure 1.78 m | Characters: 1.1 m |
+
+**Freedoom enemies use the World class** (approved 18 Dec 2026). Freedoom monster art is drawn at Doom scale, where
+one texel is one map unit, so a human figure is about 56 px. At the Characters class it would be child-sized, and the
+art can't be redrawn. At 0.03125 the figure is about 1.78 m, which matches the 1.8 m human spec. Freedoom pickups are
+small enough to follow their class: the medikit (`media0`, 29 × 20) uses the Pickups class unchanged.
 
 The V4 `TestEnemy01–18.png` art and its 0.0115 exception were removed in V5. `GruntSprite` now follows the
 Characters class.
@@ -311,6 +317,23 @@ art drawn to the same layout.
 
 The enemy's `*_speed_scale` exports multiply these rates. One-shot animations need to last longer than the attack
 state's `debounce`, or the attack ends before its action happens.
+
+### FreedoomZombie animation
+
+`FreedoomZombie` shows Freedoom's POSS sprites (see `ThirdPartyAssets.md`). They're packed from the separate Doom
+frames by `Assets/Sprites/Enemies/FreedoomZombie/doomsprites.cfg` (see Doom-format sprites), on a 96 × 64 canvas
+with the feet on row 63 and the ground centre on column 48. Sprite: `pixel_size` 0.03125 (a listed exception),
+`offset (0, 32)`, `view_count = 8`. It's the first enemy with 8 drawn views, so nothing is mirrored.
+
+| Animation | Doom frames | Sheet (columns × rows) | Views | Loop | fps |
+|---|---|---|---|---|---|
+| idle | A | 1 × 8 | 8 | yes | 1 |
+| walk | A B C D | 4 × 8 | 8 | yes | 8 |
+| shoot | E F (flash on F) | 2 × 8 | 8 | no | 8 |
+| hurt | G | 1 × 8 | 8 | no | 3 |
+| death | H I J K L (last held ×22) | 5 × 1 | 1 | no | 10 |
+
+Frames M to U (the gib death) aren't used, because no state asks for them.
 
 ## Lighting
 
@@ -363,6 +386,8 @@ state's `debounce`, or the attack ends before its action happens.
 | `SpriteFrames` resources (from V2) | Next to the scene that uses them, following the per-feature folder rule. |
 | Exception for test art | The supplied test images (`HealthTest.png` and `Explosion01–14.png`) stay in `trenchbroom/sprites/`, where they were delivered. |
 | `spriteframes.cfg` | Next to the sheets it describes (see Building SpriteFrames from sheets). |
+| Third-party source sprites | In their own folder, untouched, with their licence (for example `Assets/freedoom/`). Only packed or copied working images go under `Assets/Sprites/`. Record each one in `ThirdPartyAssets.md`. |
+| `doomsprites.cfg` | Next to the sheets it packs (see Doom-format sprites). |
 
 **Naming**
 
@@ -408,6 +433,51 @@ What the tool produces:
 - Rebuilding overwrites the `.tres`, so change `spriteframes.cfg` or the sheets, not the generated resource.
 
 This replaces the "embed SpriteFrames in the scene" rule (see Animated sprites) for sheet-based characters.
+
+### Doom-format sprites (Freedoom)
+
+**Provisional** (first used for `FreedoomZombie`, 18 Dec 2026)
+
+Doom-format art, such as Freedoom's, comes as separate frames rather than sheets. `DoomSpritePacker`
+(`Classes/DoomSpritePacker.gd`) packs those frames into sheets in the format above. The builder then works on them
+unchanged.
+
+**The Doom conventions**
+- **Names.** A file is named `<prefix><frame><rotation>.png`. For example, `possa1` is sprite POSS, frame A,
+  rotation 1. Rotation 0 means one image for every angle.
+- **Paired names.** A name such as `trooa2a8` holds two lumps. The image is drawn for rotation 2 and mirrored for
+  rotation 8.
+- **Rotations.** Rotation 1 is the front. In Doom, rotations 2–4 show the side RetroFPS calls **Right**, so the
+  sprite faces screen-left. This was checked on the art: `possa3` faces screen-left and `possa7` faces screen-right.
+  So RetroFPS view `v` is Doom rotation `((8 − v) mod 8) + 1`:
+
+  | RetroFPS view | 0 Front | 1 Front/Left | 2 Left | 3 Back/Left | 4 Back | 5 Back/Right | 6 Right | 7 Front/Right |
+  |---|---|---|---|---|---|---|---|---|
+  | Doom rotation | 1 | 8 | 7 | 6 | 5 | 4 | 3 | 2 |
+
+- **Origin.** Each frame's `grAb` PNG chunk holds its origin, the point that sits on the thing's position.
+- **Sink.** Freedoom's monster frames all extend 4 px below that origin: the Doom sink. The feet are on the frame's
+  bottom row.
+
+**How to add a Doom-format sprite**
+1. Make a folder `Assets/Sprites/<Category>/<Name>/`. Add a `doomsprites.cfg` with these sections:
+   - a `[source]` section giving the source `folder`, the 4-letter `prefix`, the sheet `name`, the `cell_size`, and
+     the `origin`, which is the cell pixel where each frame's `grAb` origin lands;
+   - one section per animation giving its `frames` (for example `"ABCD"`) and its `views` (1, 5 or 8).
+
+   For the RetroFPS anchor, put `origin` on the centre column, 4 px above the bottom row. That way the sink puts the
+   feet on the bottom row. See `Assets/Sprites/Enemies/FreedoomZombie/doomsprites.cfg` for an example.
+2. Add a `spriteframes.cfg` with the same `cell_size` (see Building SpriteFrames from sheets).
+3. Run `Classes/Editor/PackDoomSprites.gd` with File > Run. It packs every folder under `Assets/Sprites` that has a
+   `doomsprites.cfg`, and reports PACKED or FAILED for each one.
+4. Set the new sheets' import settings (see Texture filtering and mipmaps), then run `BuildSpriteFrames.gd`.
+
+**What the packer checks.** It stops with an error on any of these:
+- a missing frame or rotation;
+- a frame without a `grAb` origin;
+- a frame that doesn't fit its cell at the given origin.
+
+It never writes into the source folder.
 
 ## Source artwork
 

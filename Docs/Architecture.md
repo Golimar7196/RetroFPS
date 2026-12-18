@@ -13,8 +13,10 @@ Describes the codebase as of December 2026 (Godot 4.7.2). Update this file when 
 | Damage | `Scenes/Utils/HitBox/` | Component (`HitBox` Area3D) |
 | Shared helpers | `Classes/GameUtils.gd` | Static utilities and shared enums |
 | Sprite frames | `Classes/SpriteSheetFramesBuilder.gd` + `Classes/Editor/BuildSpriteFrames.gd` | Editor tool: sheets → `SpriteFrames` |
+| Doom-format sprites | `Classes/DoomSpritePacker.gd` + `Classes/Editor/PackDoomSprites.gd` | Editor tool: separate Doom frames (Freedoom) → sheets for the builder |
 
-Sprite sizes, density classes, anchoring and directional views are specified in `Docs/VisualStyle.md`.
+Sprite sizes, density classes, anchoring and directional views are specified in `Docs/VisualStyle.md`. Third-party
+art (the Freedoom sprites in `Assets/freedoom/`) and its licence are recorded in `Docs/ThirdPartyAssets.md`.
 
 Autoload order (`project.godot`): `SignalHub`, then `ObjectPool`.
 
@@ -91,6 +93,13 @@ EnemyBase.tscn (CharacterBody3D, EnemyBase.gd)
   - It shows the original 5-view placeholder art in `Assets/Sprites/Enemies/TestDummy/`, through
     `Scenes/Enemies/GruntSpriteFrames.tres`, which the builder tool generates.
   - Its HitBox `start_health` is 100, while `Grunt` uses 18.
+- `FreedoomZombie` is the second sprite enemy, built the same way as `GruntSprite`: it inherits `EnemyBase.tscn`,
+  copies Grunt's exports, sounds and Shoot state, and sets the `AnimationTree` to inactive.
+  - It shows Freedoom's POSS sprites through `Scenes/Enemies/FreedoomZombieFrames.tres`. That file is made from
+    sheets packed by `DoomSpritePacker`.
+  - It has 8 drawn views (`view_count = 8`), uses `pixel_size` 0.03125 (a listed exception in `VisualStyle.md`), and
+    has a HitBox `start_health` of 18.
+  - No script was changed to add it.
 - `NodeStateMachine` registers every child `EnemyStateNode` by node name, injects itself through `set_machine()`,
   and enters `initial_state_path` deferred. It forwards `enemy_hit`, `enemy_died` and
   `animation_visual.animation_finished` to the current state. Entering the death state locks the machine.
@@ -169,7 +178,8 @@ weapon-specific branches to `WeaponBase`.
 - `Player` (CharacterBody3D, group `"Player"`) handles movement, mouse look, weapon inventory and sounds.
 - `PlayerRef` is a helper node that finds the player through the group and exposes its position. Enemies use it.
 - Pickups are `Area3D` scenes that check `body is Player`: `AmmoBox`, `WeaponBox`, `HealthPickUpBase` (with
-  medium and large inherited scenes) and `KeyBase` (the rune).
+  medium and large inherited scenes, and their sprite versions `MediumHealthPickupSprite` and
+  `LargeHealthPickupSprite`, the Freedoom medikit) and `KeyBase` (the rune).
 - `GameUtils` holds shared enums (`SoundType`, `MusicType`, `PoolObjectNames`) and static helpers
   (`toggle_area3d`, `vanish_rigidbody`, `randomize_timer`).
 

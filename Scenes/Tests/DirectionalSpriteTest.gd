@@ -1,6 +1,7 @@
 extends Node3D
-## Temporary V5 test scene: a stationary GruntSprite for inspecting its 8 viewing
-## directions. Open this scene and run it with F6 (Run Current Scene). Delete
+## Temporary V5 test scene: a stationary sprite enemy (GruntSprite unless
+## enemy_scene is set) for inspecting its 8 viewing directions. Open this scene, or
+## FreedoomDirectionalTest.tscn, and run it with F6 (Run Current Scene). Delete
 ## Scenes/Tests/ when it's no longer needed; nothing else depends on it.
 ##
 ## - The enemy's processing is disabled. EnemyBase._physics_process runs the state
@@ -40,6 +41,10 @@ const ANIM_KEYS: Dictionary[int, StringName] = {
 }
 const HELP: String = "1 Idle   2 Walk   3 Shoot   4 Hurt   5 Death   |   Z / X  turn enemy"
 
+## The sprite enemy to inspect. Its EnemyVisualSprite.view_count decides which
+## directions are mirrored.
+@export var enemy_scene: PackedScene = GRUNT_SPRITE
+
 var enemy: EnemyBase
 var player: Player
 var _ring: Node3D
@@ -58,7 +63,7 @@ func _ready() -> void:
 	player.rotation.y = PI
 	add_child(player)
 
-	enemy = GRUNT_SPRITE.instantiate() as EnemyBase
+	enemy = enemy_scene.instantiate() as EnemyBase
 	enemy.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(enemy)
 	# Children inherit the disabled mode. The visual adapter and the sprite must keep
@@ -80,8 +85,8 @@ func _process(_delta: float) -> void:
 		return
 	var octant: int = get_octant(camera.global_position)
 	var sprite: AnimatedSprite3D = enemy.visuals as AnimatedSprite3D
-	var expected: String = "view %d" % OCTANT_VIEWS[octant]
-	if octant > 4:
+	var expected: String = "view %d" % get_drawn_view(octant)
+	if is_mirrored(octant):
 		expected += " mirrored"
 	_readout.text = "Camera at: %s  (expect %s)\nShowing: %s   mirrored: %s\nEnemy turned: %d°\n%s" % [
 		OCTANT_NAMES[octant], expected, sprite.animation, "YES" if sprite.flip_h else "no",
@@ -117,6 +122,27 @@ func get_octant(world_pos: Vector3) -> int:
 	var local: Vector3 = enemy.global_transform.affine_inverse() * world_pos
 	var angle: float = atan2(local.x, -local.z)
 	return wrapi(roundi(angle / (TAU / OCTANTS)), 0, OCTANTS)
+
+
+## Returns the drawn view the enemy should show in a direction: 0 with 1 view, the
+## direction itself with 8 views, and OCTANT_VIEWS with 5 views.
+func get_drawn_view(octant: int) -> int:
+	match _get_view_count():
+		1:
+			return 0
+		8:
+			return octant
+	return OCTANT_VIEWS[octant]
+
+
+## True if the enemy should show a mirrored view in a direction (5 views only).
+func is_mirrored(octant: int) -> bool:
+	return _get_view_count() == 5 and octant > 4
+
+
+func _get_view_count() -> int:
+	var visual := enemy.animation_visual as EnemyVisualSprite
+	return visual.view_count if visual else 1
 
 
 func _disable_hit_box() -> void:
@@ -163,7 +189,7 @@ func _add_markers() -> void:
 	for octant: int in OCTANTS:
 		var angle: float = octant * TAU / OCTANTS
 		var pos := Vector3(sin(angle), 0.0, -cos(angle)) * MARKER_RADIUS
-		var colour: Color = MIRRORED_COLOUR if octant > 4 else DRAWN_COLOUR
+		var colour: Color = MIRRORED_COLOUR if is_mirrored(octant) else DRAWN_COLOUR
 
 		var disc := MeshInstance3D.new()
 		var mesh := CylinderMesh.new()
@@ -180,8 +206,8 @@ func _add_markers() -> void:
 
 		var label := Label3D.new()
 		label.text = OCTANT_NAMES[octant]
-		if octant > 4:
-			label.text += "\nmirror of %d" % OCTANT_VIEWS[octant]
+		if is_mirrored(octant):
+			label.text += "\nmirror of %d" % get_drawn_view(octant)
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 48
 		label.outline_size = 12

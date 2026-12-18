@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://7vsvvxr5a38o"]
+
+[ext_resource type="PackedScene" uid="uid://cgkguihuoonnp" path="res://Scenes/Enemies/EnemyBase.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bcadafrpu1xy3" path="res://Scenes/Enemies/Visual/EnemyVisualSprite.gd" id="2_visual"]
+[ext_resource type="PackedScene" uid="uid://bii0028878iwj" path="res://Scenes/Enemies/FSM/EnemyStateNodeShoot.tscn" id="3_shoot"]
+[ext_resource type="AudioStream" uid="uid://bo76e4f8aji0j" path="res://Assets/Sounds/SoundEffects/76960__Grunt_Death.wav" id="4_death"]
+[ext_resource type="AudioStream" uid="uid://bjlplgsnr6qcr" path="res://Assets/Sounds/SoundEffects/76957__Grunt_Grunt.wav" id="4_grunt"]
+[ext_resource type="AudioStream" uid="uid://c0m4it3g33v6r" path="res://Assets/Sounds/SoundEffects/76971__Grunt_Pain.wav" id="4_pain"]
+[ext_resource type="AudioStream" uid="uid://bate0ekelt6vh" path="res://Assets/Sounds/SoundEffects/128300__xenonn__layered-gunshot-4.wav" id="4_shot"]
+[ext_resource type="SpriteFrames" path="res://Scenes/Enemies/FreedoomZombieFrames.tres" id="5_frames"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hitbox"]
+height = 1.8
+
+[node name="FreedoomZombie" unique_id=801783387 node_paths=PackedStringArray("visuals", "animation_visual") instance=ExtResource("1_base")]
+speed = 1.2
+walk_speed_scale = 0.8
+shoot_speed_scale = 0.6
+shoot_damage = 8
+death_sound = ExtResource("4_death")
+grunt_sound = ExtResource("4_grunt")
+pain_sound = ExtResource("4_pain")
+shoot_sound = ExtResource("4_shot")
+visuals = NodePath("Sprite")
+animation_visual = NodePath("EnemyVisualSprite")
+
+[node name="EnemyStateNodeWalking" parent="NodeStateMachine" parent_id_path=PackedInt32Array(1846333380) index="1" unique_id=400827659]
+to_shoot_throw = NodePath("../EnemyStateNodeShoot")
+
+[node name="EnemyStateNodeShoot" parent="NodeStateMachine" parent_id_path=PackedInt32Array(1846333380) index="4" unique_id=1991449428 instance=ExtResource("3_shoot")]
+to_walk = NodePath("../EnemyStateNodeWalking")
+debounce = 0.16
+
+[node name="HitBox" parent="." index="2" unique_id=697678581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+start_health = 18
+shape_resource = SubResource("CapsuleShape3D_hitbox")
+
+[node name="AnimationTree" parent="." index="10" unique_id=794163179]
+active = false
+
+[node name="Sprite" type="AnimatedSprite3D" parent="." index="14" unique_id=1683854029]
+cast_shadow = 0
+offset = Vector2(0, 32)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 2
+sprite_frames = ExtResource("5_frames")
+animation = &"idle_0"
+
+[node name="EnemyVisualSprite" type="Node3D" parent="." index="15" unique_id=291649933 node_paths=PackedStringArray("sprite")]
+script = ExtResource("2_visual")
+sprite = NodePath("../Sprite")
+view_count = 8

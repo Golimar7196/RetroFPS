@@ -33,13 +33,31 @@ only when you approve it. Defects found along the way go in Known issues in `Arc
 TestDummy is temporary placeholder art. It stays until you explicitly ask for it to be replaced with your own
 original artwork.
 
+### Interim step after V5: Freedoom sprites (18 Dec 2026)
+
+This step adds freely licensed Freedoom art, so systems can be tested against real sprites. It's not a numbered
+stage. It changes no runtime script; only the V5 test script `DirectionalSpriteTest.gd` gained an `enemy_scene`
+export. Licence and attribution are in `ThirdPartyAssets.md`.
+
+| Part | Status |
+|---|---|
+| Freedoom licence (`COPYING.adoc`) and `CREDITS` added to `Assets/freedoom/` | Done |
+| `DoomSpritePacker` and its editor tool, `PackDoomSprites.gd` (Doom frames → V5 sheets) | Done |
+| `FreedoomZombie`: an 8-view sprite enemy (POSS) using the existing `EnemyBase`, FSM and `EnemyVisualSprite` | Done; rendered-capture checked; **your playtest pending** |
+| `LargeHealthPickupSprite` (the Freedoom medikit) | Done; rendered-capture checked; **your playtest pending** |
+| Both added to `Setup.tscn`. `FreedoomDirectionalTest.tscn` added for checking the 8 views | Done |
+| Import settings for the 5 sheets and `medikit.png` (Lossless, Mipmaps on, Detect 3D Disabled) | **Pending: your editor step** |
+
+**For V6:** Freedoom's pistol (`PISG` A–E, flash `PISF` A) is the suggested first art for the weapon view. Its
+first-person frames have no `grAb` offsets, so V6 has to set their screen alignment itself.
+
 ## Future proposals
 
 These are proposals, not commitments. Each one is planned and approved before work starts.
 
 | Stage | Proposal | Status |
 |---|---|---|
-| V6 | First-person 2D weapon viewmodel | **Next proposed stage.** Not started; needs a plan and your approval |
+| V6 | First-person 2D weapon viewmodel (suggested first art: the Freedoom pistol) | **Next proposed stage.** Not started; needs a plan and your approval |
 | V7 | Broader sprite visual rollout | Proposed |
 | T1 | TrenchBroom workflow cleanup and dedicated TestMap | Status not recorded; please confirm |
 | T2 | Entity workflow and moving platform | Status not recorded; please confirm |

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dkq8wywesao1a"]
+
+[ext_resource type="Script" uid="uid://ctlx1nuyypaxd" path="res://Scenes/Tests/DirectionalSpriteTest.gd" id="1_test"]
+[ext_resource type="PackedScene" uid="uid://7vsvvxr5a38o" path="res://Scenes/Enemies/FreedoomZombie.tscn" id="2_enemy"]
+
+[node name="FreedoomDirectionalTest" type="Node3D" unique_id=988911471]
+script = ExtResource("1_test")
+enemy_scene = ExtResource("2_enemy")
