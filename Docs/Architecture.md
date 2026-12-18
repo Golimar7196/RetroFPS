@@ -12,6 +12,9 @@ Describes the codebase as of December 2026 (Godot 4.7.2). Update this file when 
 | Weapons | `Scenes/Weapons/` | Strategy pattern (`FireBehaviour` resources) |
 | Damage | `Scenes/Utils/HitBox/` | Component (`HitBox` Area3D) |
 | Shared helpers | `Classes/GameUtils.gd` | Static utilities and shared enums |
+| Sprite frames | `Classes/SpriteSheetFramesBuilder.gd` + `Classes/Editor/BuildSpriteFrames.gd` | Editor tool: sheets → `SpriteFrames` |
+
+Sprite sizes, density classes, anchoring and directional views are specified in `Docs/VisualStyle.md`.
 
 Autoload order (`project.godot`): `SignalHub`, then `ObjectPool`.
 
@@ -81,9 +84,13 @@ EnemyBase.tscn (CharacterBody3D, EnemyBase.gd)
 
 - Concrete enemies (`Grunt`, `Knight`, `Mutant`, `Zombie`) are **inherited scenes** of `EnemyBase.tscn`. They
   differ in exports (speed, damage, sounds, `fire_behaviour`) and in which attack states they include.
-- `GruntSprite` (V4) is a sprite version of `Grunt`. It inherits `EnemyBase.tscn`, not `Grunt.tscn`, so it doesn't
-  carry the 3D model. It copies Grunt's exports and Shoot state, and sets the base `AnimationTree` to inactive. The
-  base `EnemyVisual` node is still there but unused, because inherited scenes can't delete parent nodes.
+- `GruntSprite` (V4, directional since V5) is a sprite version of `Grunt`. It inherits `EnemyBase.tscn`, not
+  `Grunt.tscn`, so it doesn't carry the 3D model. It copies Grunt's exports and Shoot state, and sets the base
+  `AnimationTree` to inactive. The base `EnemyVisual` node is still there but unused, because inherited scenes can't
+  delete parent nodes.
+  - It shows the original 5-view placeholder art in `Assets/Sprites/Enemies/TestDummy/`, through
+    `Scenes/Enemies/GruntSpriteFrames.tres`, which the builder tool generates.
+  - Its HitBox `start_health` is 100, while `Grunt` uses 18.
 - `NodeStateMachine` registers every child `EnemyStateNode` by node name, injects itself through `set_machine()`,
   and enters `initial_state_path` deferred. It forwards `enemy_hit`, `enemy_died` and
   `animation_visual.animation_finished` to the current state. Entering the death state locks the machine.
@@ -98,9 +105,21 @@ EnemyBase.tscn (CharacterBody3D, EnemyBase.gd)
       so back-to-back swings replay);
     - every other name travels on the root state machine;
     - unknown names and parameters cause a `push_warning`.
-  - `EnemyVisualSprite` is the sprite implementation (roadmap V4), used by `GruntSprite`. States don't change.
-    - It plays a single-direction `AnimatedSprite3D` (`sprite` export). `animation_names` maps the state names to
-      the SpriteFrames names (`Walking` → `walk` and so on).
+  - `EnemyVisualSprite` is the sprite implementation (roadmap V4, directional views in V5), used by `GruntSprite`.
+    States don't change.
+    - It plays an `AnimatedSprite3D` (`sprite` export). `animation_names` maps the state names to the SpriteFrames
+      names (`Walking` → `walk` and so on).
+    - **Directional views (V5).** `view_count` is 1, 5 or 8 (default 1, a single view):
+      - In `_process` it finds the camera's direction round the enemy (8 directions of 45°; the enemy faces `-Z`).
+        Directions are named by the viewer's position: 0 Front, 1 Front/Left, 2 Left, 3 Back/Left, 4 Back,
+        5 Back/Right, 6 Right, 7 Front/Right.
+      - It plays `<anim>_<view>` when that animation exists, otherwise the plain `<anim>` (for example `death`).
+      - With 5 views, directions 5–7 show views 3–1 with `flip_h`.
+      - `flip_h`: with 1 view, it's left as set in the Inspector, as in V4. With 5 or 8 views, the adapter controls
+        it: mirrored directions set it and every other view clears it, so an Inspector value is overwritten.
+      - A view change keeps the frame and its progress. A finished one-shot animation isn't restarted, and a view
+        change never emits `animation_finished`.
+      - The mapping and art conventions are in `VisualStyle.md` (Directional sprites).
     - It emits `animation_finished` with the **state** name (for example `"Death"`) when a non-looping animation
       ends.
     - Speed scales multiply the sprite's frame rate for that animation.
@@ -191,9 +210,17 @@ weapon-specific branches to `WeaponBase`.
   `disable_all()` runs when the death animation ends and frees every child except `visuals`, including
   `SoundEffects`. The Grunt's death sound (0.74 s) plus the body-fall sound (1.74 s) need about 2.5 s. 3D death
   animations are long enough; sprite ones may not be.
-  - Current workaround: hold the last death frame longer (`GruntSprite` frame 18 has `duration = 21`).
+  - Current workaround: hold the last death frame longer. `GruntSprite`'s last death frame has `duration = 19`, set
+    by `last_frame_duration` in `Assets/Sprites/Enemies/TestDummy/spriteframes.cfg`.
   - Proposed fix: skip `sound_effects` in `disable_all()` as well as `visuals`, so the sounds finish whatever the
     animation length.
+- **An enemy is silently deleted if no player exists when it becomes ready** (`Scenes/Utils/PlayerRef/PlayerRef.gd`,
+  found while building the V5 test scene). `PlayerRef._ready()` looks up the `"Player"` group and, if it's empty,
+  calls `get_parent().queue_free()` without a warning. `Player` joins the group in `_enter_tree()`.
+  - Scenes loaded in one go are safe, because every node enters the tree before any `_ready()` runs.
+  - It fails when an enemy is added in its own `add_child()` before the player: a player spawned at runtime, or a
+    test scene. `DirectionalSpriteTest.gd` works around it by adding the player first.
+  - Proposed fix: warn instead of freeing silently, or look the player up again until one exists.
 - `HitBox.give_bonus()`: `min(_current_health, _current_health, max_health)` repeats an argument. It's harmless,
   but untidy.
 - Indentation is mixed: 14 scripts use spaces (`Scenes/Enemies/FSM/*`, `Weapons/Behaviours/*` and others), and the

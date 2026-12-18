@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wdmh85s38ync"
-path="res://.godot/imported/TestEnemy13.png-98a1899be00fa5539b3840c735dfee1c.ctex"
+uid="uid://d2rghvxkce6ax"
+path="res://.godot/imported/testdummy_walk.png-fb3122486a69ba698bf4b2ae0ddda069.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://trenchbroom/sprites/TestEnemy13.png"
-dest_files=["res://.godot/imported/TestEnemy13.png-98a1899be00fa5539b3840c735dfee1c.ctex"]
+source_file="res://Assets/Sprites/Enemies/TestDummy/testdummy_walk.png"
+dest_files=["res://.godot/imported/testdummy_walk.png-fb3122486a69ba698bf4b2ae0ddda069.ctex"]
 
 [params]
 

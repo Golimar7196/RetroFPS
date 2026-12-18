@@ -23,7 +23,7 @@ These are separate things. Don't confuse them.
 | Term | Meaning |
 |---|---|
 | Source image size | The PNG's dimensions in pixels. |
-| Canvas or frame size | The fixed cell size shared by every frame of one animation set (for example 120 × 158). |
+| Canvas or frame size | The fixed cell size shared by every frame of one animation set (for example 128 × 96). |
 | Physical size | The size in game, in Godot units (about metres): pixels × `pixel_size`. |
 | Density | Texels per Godot unit: 1 ÷ `pixel_size`. Set by the sprite's density class. |
 | `pixel_size` | The `Sprite3D` / `AnimatedSprite3D` property: Godot units per texel. |
@@ -175,7 +175,8 @@ textures don't all follow this yet (see the known issue under World textures).
 
 ## Directional sprites
 
-**Confirmed direction (approved specification). Implemented in roadmap V5.**
+**Confirmed direction (approved specification). Implemented in roadmap V5** (`EnemyVisualSprite.view_count`).
+**Direction names and the mirrored side: Confirmed** (the five-view convention, 18 Dec 2026).
 
 | Views | Use for | How the 8 directions are covered |
 |---|---|---|
@@ -183,12 +184,48 @@ textures don't all follow this yet (see the known issue under World textures).
 | 5 (default for enemies) | Enemies with one axis of symmetry | 5 drawn views; the other 3 directions are mirrored copies |
 | 8 | Enemies whose asymmetry makes mirroring unsuitable (for example a weapon held in one hand) | 8 drawn views, no mirroring |
 
-- View order for 5 views: 0 front, 1 front-¾, 2 side, 3 back-¾, 4 back. Views 3, 2 and 1 are mirrored to fill the
-  remaining directions.
+- View order for 5 views: 0 Front, 1 Front/Left, 2 Left, 3 Back/Left, 4 Back. Views 3, 2 and 1 are mirrored to
+  fill Back/Right, Right and Front/Right.
 - Precedent: the EDuke32 `action` command's view types 1, 5 ("8 angles constructed from 5 art tiles, three of which
   are mirrored") and 8. Which Duke 3D enemies use which view type hasn't been verified.
 - Keep the frame size and foot alignment consistent within an animation set, across all views.
 - Choose frame counts per character and animation. No historical frame counts are claimed as a Build standard.
+  Within one animation, every view has the same frame count, so a view change can keep the current frame.
+
+### How views are drawn and chosen (V5)
+
+**Directions are named by the viewer's position round the enemy**, not by the enemy's own left and right. Start
+in front of the enemy, facing it:
+- **Left** is where you are after moving to your own left round the enemy. The enemy then looks turned to its
+  own left, so it faces **screen-right**.
+- **Right** is where you are after moving to your own right. The enemy then faces **screen-left**.
+
+This is the five-view convention, and it's authoritative:
+
+| Direction | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Name | Front | Front/Left | Left | Back/Left | Back | Back/Right | Right | Front/Right |
+| 5 views | view 0 | view 1 | view 2 | view 3 | view 4 | view 3 mirrored | view 2 mirrored | view 1 mirrored |
+| 8 views | view 0 | view 1 | view 2 | view 3 | view 4 | view 5 | view 6 | view 7 |
+
+**Drawing the views**
+- Draw views 1, 2 and 3 (the Left directions) with the character facing screen-right.
+- With 5 views, Back/Right, Right and Front/Right are views 3, 2 and 1 mirrored (`flip_h`), so they face
+  screen-left. Artwork that doesn't mirror well needs 8 views.
+
+**How the direction is chosen.** The enemy faces `-Z`. `EnemyVisualSprite` divides the circle round it into 8
+directions of 45°. The Left directions (1 to 3) are on the enemy's local `+X` side. A headless check on 18 Dec 2026
+confirmed that in all 8 directions the sprite faces the same way on screen as the enemy's real heading.
+
+**Animation names.**
+- Directional animations are named `<anim>_<view>` (`walk_0` … `walk_4`).
+- An animation without directional versions plays under its plain name (`death`) from every angle and is never
+  mirrored. Use this for death sequences and other one-view animations.
+
+**Idle.** Idle is static and directional: one frame per view, normally the first walk frame.
+
+**Movement.** Enemies turn only while walking (towards the next path point) and at the start of an attack
+(towards the player). Idle and hurt keep their facing.
 
 ## Anchoring
 
@@ -197,12 +234,46 @@ textures don't all follow this yet (see the known issue under World textures).
 - A pickup sprite is **centred on the node origin** (`centered = true`), matching the original 3D pickups.
 - The collision sphere is also centred, and pickups are placed floating at about 0.9 m, as in `Setup.tscn`.
 - **Enemies: feet on the body origin** (confirmed by the V4 playtest).
-  - Use one canvas size for every frame of an enemy.
+  - Use one canvas size for every frame of an enemy, in every view.
   - Put the feet on the bottom pixel row of every frame.
-  - Centre the body (not the whole image) horizontally.
-  - Set `centered = true` and `offset.y` to half the canvas height in pixels. For example, `GruntSprite` uses
-    `offset = (0, 79)` for a 158 px canvas.
+  - Centre the body's ground point (not the whole image) on the canvas's centre column. Mirroring flips around
+    that column, so an off-centre body jumps sideways between mirrored views.
+  - Set `centered = true` and `offset.y` to half the canvas height in pixels.
   - Make the sprite a direct child of the enemy root and set it as `visuals`, so it stays as the corpse.
+
+### Standard human enemy canvas (V5)
+
+Status by property, after the V5 editor playtest (18 Dec 2026):
+- **Confirmed:** scale (`pixel_size`, a 1.8 m figure), floor alignment (feet on row 95, `offset (0, 48)`) and the
+  mirroring centre (column 64: mirrored views don't jump sideways).
+- **Provisional:** the 128 px canvas width, until the first production character is drawn to it.
+- **Pending gameplay verification:** hit detection against the 1.8 m figure. The test scene switches the HitBox off,
+  so check it in a level.
+
+| Item | Value |
+|---|---|
+| Canvas (cell) | **128 × 96 px** |
+| Figure height | About 92 px (1.8 m at Character density) |
+| Ground centre | Column 64, feet on row 95 |
+| `pixel_size` | 0.01953125 (Characters) |
+| `offset` | `(0, 48)` |
+| Size in game | Canvas 2.5 × 1.875 m. Figure 1.8 m. |
+
+- The width leaves room for a weapon held out in the side views: up to about 61 px from the ground centre, plus a
+  muzzle flash.
+- A death pose lying flat can use the full width.
+
+**Where it comes from.** These values were derived from reference sprites, measured on 18 Dec 2026. The reference
+sprites are a development aid only and aren't used in the game:
+- figures 105–108 px tall;
+- frames cropped tight, with no shared canvas;
+- the side-view weapon reaching 70 px from the ground centre;
+- death frames shrinking to about 31 px tall.
+
+Scaled to the approved 92 px figure, the weapon reach needs a symmetric canvas at least 123 px wide.
+
+Enemies of a different size choose their own canvas by the same rules: room for the widest pose on both sides of
+the centre column, feet on the bottom row.
 
 ## Test artwork exceptions
 
@@ -213,27 +284,30 @@ Future production artwork follows the density classes.
 |---|---|---|---|---|
 | `trenchbroom/sprites/HealthTest.png` (51 × 38) | `MediumHealthPickupSprite.tscn` | 0.03125 | 1.59 × 1.19 m | Pickups: 0.80 × 0.59 m |
 | `trenchbroom/sprites/Explosion01–14.png` (128 × 128) | `RocketImpactSprite.tscn` | 0.03125 | 4.0 m | Effects: 3.0 m |
-| `trenchbroom/sprites/TestEnemy01–18.png` (120 × 158, figure about 156 px) | `GruntSprite.tscn` | 0.0115 | figure 1.8 m | Characters: figure about 3.05 m |
 
-`GruntSprite`'s 0.0115 was chosen to fit the test art to 1.8 m. It's about 87 texels per unit (equivalent to
-repeat 23.6), finer than any density class.
+The V4 `TestEnemy01–18.png` art and its 0.0115 exception were removed in V5. `GruntSprite` now follows the
+Characters class.
 
-### GruntSprite animation (V4)
+### GruntSprite animation (V5)
 
-Frame 01 is idle, 01–08 walk, 09–11 shoot, 12 hurt and 13–18 death (18 is the corpse).
+`GruntSprite` shows **TestDummy**, an original placeholder in `Assets/Sprites/Enemies/TestDummy/`. It's drawn to the
+standard human canvas, and every view shows its number, so mirrored views read backwards. Replace it with production
+art drawn to the same layout.
 
-| Animation | Frames | Loop | fps |
-|---|---|---|---|
-| idle | 01 | yes | 1 |
-| walk | 01–08 | yes | 8 |
-| shoot | 09–11 | no | 8 |
-| hurt | 12 | no | 3 |
-| death | 13–18 (18 held ×21) | no | 10 |
+| Animation | Sheet (columns × rows) | Views | Loop | fps |
+|---|---|---|---|---|
+| idle | 1 × 5 | 5 | yes | 1 |
+| walk | 6 × 5 | 5 | yes | 8 |
+| shoot | 2 × 5 (flash on frame 2) | 5 | no | 8 |
+| hurt | 1 × 5 | 5 | no | 3 |
+| death | 8 × 1 (last held ×19) | 1 | no | 10 |
 
-**The death animation must outlast the death sounds.** When the death animation ends, `disable_all()` frees the
-enemy's `SoundEffects` node. The death sound plus the body-fall sound last about 2.5 s for the Grunt, so frame 18
-has `duration = 21` (2.1 s), which makes the animation about 2.6 s. Do the same for every sprite enemy until the
-known issue in `Architecture.md` is fixed.
+**The death animation must outlast the death sounds.**
+- When the death animation ends, `disable_all()` frees the enemy's `SoundEffects` node.
+- The death sound plus the body-fall sound last about 2.5 s for the Grunt.
+- So the last death frame has `duration = 19` (`last_frame_duration` in `spriteframes.cfg`), which makes the
+  animation about 2.6 s.
+- Do the same for every sprite enemy until the known issue in `Architecture.md` is fixed.
 
 The enemy's `*_speed_scale` exports multiply these rates. One-shot animations need to last longer than the attack
 state's `debounce`, or the attack ends before its action happens.
@@ -287,7 +361,8 @@ state's `debounce`, or the attack ends before its action happens.
 |---|---|
 | Sprite images | `Assets/Sprites/<Category>/<Name>/`, where Category is `Enemies`, `Weapons`, `Pickups`, `Projectiles` or `Effects`. |
 | `SpriteFrames` resources (from V2) | Next to the scene that uses them, following the per-feature folder rule. |
-| Exception for test art | The supplied test images (`HealthTest.png`, `Explosion01–14.png` and `TestEnemy01–18.png`) stay in `trenchbroom/sprites/`, where they were delivered. |
+| Exception for test art | The supplied test images (`HealthTest.png` and `Explosion01–14.png`) stay in `trenchbroom/sprites/`, where they were delivered. |
+| `spriteframes.cfg` | Next to the sheets it describes (see Building SpriteFrames from sheets). |
 
 **Naming**
 
@@ -302,6 +377,37 @@ state's `debounce`, or the attack ends before its action happens.
 - A fixed cell size per character.
 - Feet on a fixed baseline row.
 - Transparent backgrounds and hard-edged, nearest-neighbour-friendly pixels (see Transparency).
+
+**Building SpriteFrames from sheets** (V5)
+
+**Confirmed** (V5: built `GruntSpriteFrames.tres` from the editor, 18 Dec 2026)
+
+1. Put the sheets for one character in one folder, named `<name>_<anim>.png`.
+2. Add a `spriteframes.cfg` beside them. It gives:
+   - `cell_size`;
+   - the output `.tres` path;
+   - for each animation: `fps`, `loop`, and an optional `last_frame_duration`.
+
+   See `Assets/Sprites/Enemies/TestDummy/spriteframes.cfg` for an example.
+3. Open `Classes/Editor/BuildSpriteFrames.gd` in the script editor and use File > Run (Ctrl+Shift+X).
+
+How the tool runs:
+- It rebuilds **every** folder under `Assets/Sprites` that has a `spriteframes.cfg`. What's selected in the
+  FileSystem dock doesn't matter, and folders without a config are ignored.
+- Before building a folder, it checks the folder's config and sheets:
+  - `[sheet]` has a positive `cell_size`, and an `output` that is a `res://….tres` path in an existing folder;
+  - there is at least one animation;
+  - each animation has exactly one sheet;
+  - each sheet is imported and a whole number of cells.
+- A folder that fails a check isn't rebuilt.
+- The Output panel ends with one line per folder: BUILT, with its output path, or FAILED, with the reason.
+
+What the tool produces:
+- A sheet with one row becomes `<anim>`. A sheet with N rows becomes `<anim>_0` … `<anim>_(N-1)`.
+- Each frame is an `AtlasTexture` with `filter_clip` on.
+- Rebuilding overwrites the `.tres`, so change `spriteframes.cfg` or the sheets, not the generated resource.
+
+This replaces the "embed SpriteFrames in the scene" rule (see Animated sprites) for sheet-based characters.
 
 ## Source artwork
 

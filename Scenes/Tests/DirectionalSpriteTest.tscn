@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dyqbihn5fr4dg"]
+
+[ext_resource type="Script" uid="uid://ctlx1nuyypaxd" path="res://Scenes/Tests/DirectionalSpriteTest.gd" id="1_test"]
+
+[node name="DirectionalSpriteTest" type="Node3D" unique_id=1300679259]
+script = ExtResource("1_test")
